@@ -8,7 +8,8 @@ export const GET: APIRoute = ({ site }) => {
 	const paths = [
 		'/',
 		'/a-propos/',
-		...APPS.flatMap((app) => [`/${app.slug}/`, ...appPages(app).map((p) => p.href), app.privacy, app.support]),
+		...APPS.flatMap((app) => [`/${app.slug}/`, ...appPages(app).map((p) => p.href), app.privacy, app.support])
+			.filter((p): p is string => p !== null && !p.includes('#')),
 		...GUIDES.map((g) => g.href),
 		...JOURNAL.map((p) => p.href),
 	];

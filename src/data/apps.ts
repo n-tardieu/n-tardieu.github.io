@@ -28,11 +28,16 @@ export interface AppEntry {
 	surface: string;
 	ink: string;
 	stores: StoreLinks;
-	privacy: string;
-	support: string;
+	/** Pages légale et d'aide, ou null tant qu'elles n'existent pas. */
+	privacy: string | null;
+	support: string | null;
 	/** Adresse d'assistance, qui reçoit aussi la liste d'attente. */
 	contact: string;
+	/** Menu propre à l'app, si elle n'a pas les pages habituelles (voir appPages). */
+	pages?: { href: string; label: string }[];
 }
+
+export type AppSlug = 'coheria' | 'eau-et-cafe' | 'plouf';
 
 export const APPS: AppEntry[] = [
 	{
@@ -74,6 +79,27 @@ export const APPS: AppEntry[] = [
 		support: '/eau-et-cafe/assistance',
 		contact: 'ntardieu.contact@gmail.com',
 	},
+	{
+		slug: 'plouf',
+		name: 'Plouf',
+		tagline: 'Une grenouille boit avec toi. Atteins ton objectif, elle gagne des costumes.',
+		category: 'Hydratation',
+		price: 'Bientôt disponible',
+		icon: '/apps/plouf/icon.png',
+		preview: ['/apps/plouf/ecrans/01-home.webp', '/apps/plouf/ecrans/02-activite.webp'],
+		accent: '#FFD54A',
+		surface: '#E5DEFA',
+		ink: '#1E1E1C',
+		stores: { ios: null, iosId: null, android: null },
+		privacy: null,
+		support: null,
+		contact: 'ntardieu.contact@gmail.com',
+		pages: [
+			{ href: '/plouf/#costumes', label: 'Costumes' },
+			{ href: '/plouf/#mare', label: 'La mare' },
+			{ href: '/plouf/#questions', label: 'Questions' },
+		],
+	},
 ];
 
 export function getApp(slug: string): AppEntry {
@@ -86,6 +112,7 @@ export const SITE_NAME = 'Nicolas Tardieu';
 
 /** Les pages du mini-site de chaque app, dans l'ordre du menu. */
 export function appPages(app: AppEntry): { href: string; label: string }[] {
+	if (app.pages) return app.pages;
 	return [
 		{ href: `/${app.slug}/fonctionnalites/`, label: 'Fonctionnalités' },
 		{ href: `/${app.slug}/tarifs/`, label: 'Tarifs' },

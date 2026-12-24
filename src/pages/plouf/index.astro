@@ -1,0 +1,739 @@
+---
+// Vitrine de Plouf, avec le dessin de l'app : contours épais, couleurs franches,
+// ombres dures. Les grenouilles et les captures sont celles de l'app
+// (public/apps/plouf). Les prix ne sont pas décidés : ne rien annoncer ici.
+import AppShell from '../../layouts/AppShell.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { getApp } from '../../data/apps';
+
+const app = getApp('plouf');
+const img = (file: string) => `/apps/plouf/${file}`;
+
+const says = [
+	'Coâ. Tu bois avec moi ?',
+	'Je ne marche pas. Je fais une entrée.',
+	'Le nénuphar ? C’est mon podium.',
+	'Je suis contente. C’est ma tête contente.',
+	'Je pense, donc j’ai soif.',
+	'T’es ma goutte préférée.',
+	'Je suis une grenouille. Pas un bouton.',
+	'Je suis très occupée à ne rien faire.',
+];
+
+const costumes = [
+	['classique', 'Classique', 'dès le départ'],
+	['bonnet', 'Bonnet de bain', 'dès le départ'],
+	['cowboy', 'Cow-boy', '1 objectif atteint'],
+	['cupidon', 'Cupidon', '1 coâ envoyé'],
+	['tulipe', 'Tulipe', '3 jours de suite'],
+	['fee', 'Fée', '3 objectifs atteints'],
+	['cafe', 'Café glacé', '5 boissons goûtées'],
+	['tuba', 'Masque et tuba', '1 plongeon'],
+	['facteur', 'Factrice', '5 coâs envoyés'],
+	['ananas', 'Ananas', '7 objectifs atteints'],
+	['skate', 'Skate', '7 jours de suite'],
+	['pecheuse', 'Pêcheuse', '10 coâs envoyés'],
+	['bouee', 'Bouée', '10 objectifs atteints'],
+	['burrito', 'Burrito', '14 jours de suite'],
+	['bocal', 'Bocal', '20 objectifs atteints'],
+	['ninja', 'Ninja', '21 jours de suite'],
+	['coach', 'Coach', '25 coâs envoyés'],
+	['royale', 'Royale', '30 jours de suite'],
+	['medecin', 'Médecin', '40 objectifs atteints'],
+	['nageur', 'Maître-nageur', '60 objectifs atteints'],
+	['reine', 'Reine', '100 objectifs atteints'],
+	['citrouille', 'Citrouille', 'en octobre'],
+	['noel', 'Noël', 'en décembre'],
+	['coeur', 'Cœur', 'en février'],
+];
+
+const reminders = [
+	{ time: 'maintenant', text: 'Coâ ! On boit ?' },
+	{ time: '14:10', text: 'Petit verre, grand plouf.' },
+	{ time: '17:30', text: 'Je te fixe. Doucement. Jusqu’au prochain verre.' },
+];
+
+const faq = [
+	{
+		q: 'Quand sort Plouf ?',
+		a: 'Bientôt, sur iPhone et Android. L’app est en phase de test. Écris-moi avec le bouton « Préviens-moi » et je te fais signe le jour de la sortie.',
+	},
+	{
+		q: 'Comment mon objectif est-il calculé ?',
+		a: 'À partir de ton poids et de ton activité, et tu peux le régler à la main. C’est un repère pour un adulte en bonne santé, pas une prescription : si tu suis un traitement, si tu es enceinte ou si tu as un souci de santé, demande à ton médecin combien boire.',
+	},
+	{
+		q: 'Le café et le thé comptent-ils ?',
+		a: 'Oui, un peu moins que l’eau, par prudence. L’eau et la tisane comptent en entier. Quand une boisson compte moins, l’app te dit pour combien.',
+	},
+	{
+		q: 'Faut-il un compte ?',
+		a: 'Non. Un compte Apple ou Google ne sert qu’à entrer dans la mare, pour retrouver tes amis. Tout le reste marche sans, et tu peux supprimer ton compte depuis l’app.',
+	},
+	{
+		q: 'Que deviennent mes données ?',
+		a: 'Sans compte, ce que tu notes reste sur ton téléphone. Dans la mare, ta journée est partagée avec tes amis, et eux seuls. Ton poids n’est jamais envoyé. Il n’y a ni publicité, ni mesure d’audience.',
+	},
+];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'MobileApplication',
+			name: app.name,
+			operatingSystem: 'iOS, Android',
+			applicationCategory: 'HealthApplication',
+			description: app.tagline,
+			author: { '@type': 'Person', name: 'Nicolas Tardieu' },
+			inLanguage: ['fr', 'en'],
+		},
+		{
+			'@type': 'FAQPage',
+			mainEntity: faq.map((f) => ({
+				'@type': 'Question',
+				name: f.q,
+				acceptedAnswer: { '@type': 'Answer', text: f.a },
+			})),
+		},
+	],
+};
+---
+
+<AppShell
+	app="plouf"
+	title="Plouf : boire de l’eau avec une grenouille"
+	description="Note tes verres d’une touche, atteins ton objectif et ta grenouille gagne des costumes. Des rappels doux et des amis à encourager d’un coâ. Bientôt sur iPhone et Android."
+	image="/apps/plouf/banniere.webp"
+	jsonLd={jsonLd}
+	overHero
+>
+	<main>
+		<section class="hero">
+			<div class="wrap hero-in">
+				<div class="hero-text">
+					<p class="pill">Bientôt sur iPhone et Android</p>
+					<h1>Ta grenouille a&nbsp;soif. <span>Toi aussi.</span></h1>
+					<p class="lede">
+						Note tes verres d’une touche, atteins ton objectif, et ta grenouille gagne des costumes. Elle les porte avec
+						beaucoup de dignité.
+					</p>
+					<StoreButtons app={app} class="stores" />
+				</div>
+				<div class="pond">
+					<p class="bubble" aria-live="polite" data-says={JSON.stringify(says)}>{says[0]}</p>
+					<button type="button" class="frog" aria-label="Faire parler la grenouille">
+						<img src={img('canard.svg')} alt="" width="400" height="298" />
+					</button>
+				</div>
+			</div>
+			<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+				<path d="M0 30 Q150 0 300 30 T600 30 T900 30 T1200 30 V60 H0 Z"></path>
+			</svg>
+		</section>
+
+		<section class="day">
+			<div class="wrap duo">
+				<img class="phone" src={img('ecrans/01-home.webp')} alt="L’accueil de Plouf : 1 288 ml bus sur 2 200, et une grenouille cow-boy sur son nénuphar" width="600" height="1304" loading="lazy" data-reveal />
+				<div data-reveal>
+					<h2>Un verre d’eau&nbsp;? Une&nbsp;touche.</h2>
+					<p>Tes trois boissons préférées sont sur l’accueil. Tu touches, elle boit, c’est noté.</p>
+					<ul class="ticks">
+						<li>Un appui long pour choisir le volume</li>
+						<li>Eau, thé, café, tisane, jus, lait et soda</li>
+						<li>Un oubli ? La journée se corrige après coup</li>
+						<li>En option, secoue ton téléphone : c’est noté</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="wardrobe" id="costumes">
+			<div class="wrap">
+				<div class="center" data-reveal>
+					<h2>Bois de l’eau, elle s’habille.</h2>
+					<p>26 tenues dans la garde-robe. La plupart se gagnent en atteignant ton objectif.</p>
+				</div>
+				<ul class="grid">
+					{
+						costumes.map(([id, name, how]) => (
+							<li>
+								<img src={img(`costumes/${id}.svg`)} alt="" width="600" height="691" loading="lazy" />
+								<strong>{name}</strong>
+								<span>{how}</span>
+							</li>
+						))
+					}
+				</ul>
+				<ul class="grid secrets">
+					{
+						[
+							['glorp', 'Glorp'],
+							['requin', 'Requin'],
+						].map(([id, name]) => (
+							<li class="secret">
+								<a href="/journal/plouf-costumes-secrets/" aria-label={`${name} : comment l’obtenir ?`}>
+									<img src={img(`costumes/${id}-ombre.svg`)} alt="" width="600" height="691" loading="lazy" />
+									<strong>{name}</strong>
+									<span>mystère →</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<section class="calls">
+			<div class="wrap duo">
+				<div data-reveal>
+					<h2>Des rappels doux, jamais de sermon.</h2>
+					<p>
+						En mode intelligent, trois rappels par jour au plus, sans son, et seulement si tu prends du retard. Objectif
+						atteint ? Elle te laisse tranquille.
+					</p>
+				</div>
+				<ul class="notifs" aria-label="Exemples de rappels">
+					{
+						reminders.map((r, i) => (
+							<li data-reveal style={`--d: ${i * 0.12}s`}>
+								<img src={app.icon} alt="" width="48" height="48" />
+								<div>
+									<small>
+										<b>Plouf</b>
+										{r.time}
+									</small>
+									{r.text}
+								</div>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
+
+		<section class="friends" id="mare">
+			<div class="wrap">
+				<div class="center" data-reveal>
+					<h2>Dans la mare, on&nbsp;s’encourage.</h2>
+					<p>
+						Ajoute tes amis avec un QR code, suis leur journée et envoie-leur un coâ, un par jour, pour les encourager ou les
+						féliciter.
+					</p>
+				</div>
+				<div class="scene" aria-hidden="true">
+					<img src={img('fee.svg')} alt="" width="600" height="691" loading="lazy" />
+					<p>Coâ !</p>
+					<img src={img('cupidon.svg')} alt="" width="600" height="691" loading="lazy" />
+				</div>
+			</div>
+		</section>
+
+		<section class="streak">
+			<div class="wrap duo">
+				<div data-reveal>
+					<h2>Ta série grandit, jour après jour.</h2>
+					<p>Ta semaine tient sur un écran : ce que tu as bu, les jours gagnés, et ta plus longue série.</p>
+					<ul class="ticks">
+						<li>Sans publicité ni mesure d’audience</li>
+						<li>Sans compte, tout reste sur ton téléphone</li>
+						<li>Ton historique s’exporte ou s’efface quand tu veux</li>
+					</ul>
+				</div>
+				<img class="phone" src={img('ecrans/02-activite.webp')} alt="La page Activité : une série de 7 jours et le graphique de la semaine" width="600" height="1304" loading="lazy" data-reveal />
+			</div>
+		</section>
+
+		<section class="wrap faq" id="questions">
+			<h2>Questions fréquentes</h2>
+			{
+				faq.map((f) => (
+					<details>
+						<summary>{f.q}</summary>
+						<p>{f.a}</p>
+					</details>
+				))
+			}
+		</section>
+
+		<section class="wrap end" data-reveal>
+			<h2>Allez. Un verre. Plouf.</h2>
+			<StoreButtons app={app} class="stores" />
+		</section>
+	</main>
+</AppShell>
+
+<script>
+	// Toucher la grenouille : elle saute et dit autre chose.
+	const frog = document.querySelector<HTMLButtonElement>('.frog');
+	const bubble = document.querySelector<HTMLElement>('.bubble');
+	if (frog && bubble) {
+		const says: string[] = JSON.parse(bubble.dataset.says ?? '[]');
+		const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let n = 0;
+		frog.addEventListener('click', () => {
+			n = (n + 1) % says.length;
+			bubble.textContent = says[n];
+			if (calm) return;
+			frog.animate(
+				[{ transform: 'none' }, { transform: 'translateY(-22px) scale(0.97, 1.04)' }, { transform: 'scale(1.03, 0.96)' }, { transform: 'none' }],
+				{ duration: 420, easing: 'ease-out' },
+			);
+		});
+	}
+</script>
+
+<style>
+	main {
+		overflow: clip;
+	}
+
+	h1,
+	h2 {
+		margin: 0;
+		font-weight: 700;
+		line-height: 1.04;
+		letter-spacing: -0.01em;
+		text-wrap: balance;
+	}
+
+	h1 {
+		font-size: clamp(46px, 6.6vw, 84px);
+		color: #fff;
+		-webkit-text-stroke: 10px var(--ink);
+		paint-order: stroke fill;
+	}
+
+	h1 span {
+		display: block;
+		color: #ffd54a;
+	}
+
+	h2 {
+		font-size: clamp(34px, 4.4vw, 54px);
+	}
+
+	section p {
+		font-size: 20px;
+		line-height: 1.5;
+	}
+
+	section[id] {
+		scroll-margin-top: 64px;
+	}
+
+	.duo,
+	.hero-in {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 40px 72px;
+		align-items: center;
+	}
+
+	.center {
+		max-width: 680px;
+		margin: 0 auto;
+		text-align: center;
+	}
+
+	.hero {
+		position: relative;
+		background: #5bbef5;
+	}
+
+	.hero-in {
+		padding: 56px 0 120px;
+	}
+
+	.pill {
+		display: inline-block;
+		margin: 0 0 22px;
+		padding: 6px 16px;
+		border: 3px solid var(--ink);
+		border-radius: 999px;
+		background: #ffd54a;
+		font-size: 16px;
+		font-weight: 600;
+		transform: rotate(-2deg);
+	}
+
+	.lede {
+		max-width: 26em;
+		margin: 24px 0 28px;
+		font-weight: 500;
+	}
+
+	main :global(.soon) {
+		border: 3px solid var(--ink);
+		border-radius: 999px;
+		background: #fff;
+		color: var(--ink);
+		box-shadow: 0 5px 0 var(--ink);
+		padding: 13px 22px;
+		font-size: 17px;
+	}
+
+	.pond {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.bubble {
+		display: grid;
+		place-items: center;
+		min-height: 74px;
+		max-width: 330px;
+		margin: 0 0 18px;
+		padding: 10px 22px;
+		border: 3px solid var(--ink);
+		border-radius: 22px;
+		background: #fff;
+		font-size: 18px;
+		font-weight: 600;
+		line-height: 1.3;
+		text-align: center;
+	}
+
+	.frog {
+		width: min(440px, 88%);
+		padding: 0;
+		border: 0;
+		background: none;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.frog:focus-visible {
+		outline: 3px solid var(--ink);
+		outline-offset: 8px;
+		border-radius: 40px;
+	}
+
+	.frog img {
+		display: block;
+		width: 100%;
+		height: auto;
+		animation: float 4.5s ease-in-out infinite;
+	}
+
+	@keyframes float {
+		0%,
+		100% {
+			transform: rotate(-1.5deg);
+		}
+		50% {
+			transform: translateY(-9px) rotate(1.5deg);
+		}
+	}
+
+	.wave {
+		position: absolute;
+		left: 0;
+		bottom: -1px;
+		width: 100%;
+		height: 44px;
+	}
+
+	.wave path {
+		fill: var(--paper);
+	}
+
+	.day,
+	.streak {
+		padding: 64px 0 88px;
+	}
+
+	.phone {
+		display: block;
+		width: min(300px, 78%);
+		height: auto;
+		margin: 0 auto;
+		border: 5px solid var(--ink);
+		border-radius: 44px;
+		box-shadow: 0 9px 0 var(--ink);
+	}
+
+	.ticks {
+		display: grid;
+		gap: 10px;
+		margin: 22px 0 0;
+		padding: 0;
+		list-style: none;
+		font-size: 18px;
+	}
+
+	.ticks li {
+		position: relative;
+		padding-left: 32px;
+	}
+
+	.ticks li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 5px;
+		width: 13px;
+		height: 13px;
+		border: 3px solid var(--ink);
+		border-radius: 50%;
+		background: #8cdd5c;
+	}
+
+	.wardrobe {
+		padding: 88px 0;
+		background: #a894f0;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+		gap: 16px;
+		margin: 44px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.secrets {
+		grid-template-columns: repeat(2, 1fr);
+		max-width: 372px;
+		margin: 16px auto 0;
+	}
+
+	.grid li,
+	.grid a {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+	}
+
+	.grid li {
+		padding: 10px 8px 14px;
+		border: 3px solid var(--ink);
+		border-radius: 22px;
+		background: #fff;
+	}
+
+	.grid img {
+		width: 100%;
+		max-width: 150px;
+		height: auto;
+		transition: transform 0.25s ease;
+	}
+
+	.grid li:hover img {
+		transform: translateY(-4px) rotate(-2deg);
+	}
+
+	.grid strong {
+		font-size: 17px;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	.grid span {
+		margin-top: 2px;
+		font-size: 14px;
+		color: var(--ink-2);
+	}
+
+	.grid a {
+		text-decoration: none;
+	}
+
+	.grid .secret {
+		background: #ffd54a;
+	}
+
+	.secret img {
+		filter: brightness(0);
+	}
+
+	.secret span {
+		color: var(--ink);
+		text-decoration: underline;
+	}
+
+	.calls {
+		padding: 96px 0;
+		background: #ffd54a;
+	}
+
+	.notifs {
+		display: grid;
+		gap: 16px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.notifs li {
+		display: flex;
+		gap: 14px;
+		align-items: center;
+		padding: 14px 18px;
+		border: 3px solid var(--ink);
+		border-radius: 22px;
+		background: #fff;
+		box-shadow: 0 5px 0 var(--ink);
+		font-size: 18px;
+		font-weight: 600;
+		line-height: 1.3;
+	}
+
+	.notifs div {
+		flex: 1;
+	}
+
+	.notifs img {
+		border: 2.5px solid var(--ink);
+		border-radius: 13px;
+	}
+
+	.notifs small {
+		display: flex;
+		justify-content: space-between;
+		font-size: 14px;
+		font-weight: 500;
+		color: var(--ink-2);
+	}
+
+	.friends {
+		padding: 96px 0 0;
+		background: linear-gradient(#8cdd5c 0 calc(100% - 70px), #5bbef5 calc(100% - 70px));
+	}
+
+	.scene {
+		display: flex;
+		justify-content: center;
+		align-items: flex-end;
+		margin-top: 28px;
+	}
+
+	.scene img {
+		width: min(290px, 38%);
+		height: auto;
+	}
+
+	.scene p {
+		align-self: center;
+		margin: 0 -14px 40px;
+		padding: 6px 26px;
+		border: 4px solid var(--ink);
+		border-radius: 26px;
+		background: #fff;
+		font-size: clamp(26px, 5vw, 52px);
+		font-weight: 700;
+		white-space: nowrap;
+		transform: rotate(-5deg);
+	}
+
+	.streak {
+		padding-top: 96px;
+	}
+
+	.faq {
+		max-width: 780px;
+	}
+
+	.faq details {
+		margin-top: 14px;
+		border: 3px solid var(--ink);
+		border-radius: 20px;
+		background: #fff;
+	}
+
+	.faq h2 {
+		margin-bottom: 26px;
+	}
+
+	.faq summary {
+		padding: 16px 20px;
+		font-size: 19px;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.faq details p {
+		margin: 0;
+		padding: 0 20px 20px;
+		font-size: 17px;
+	}
+
+	.end {
+		padding-top: 104px;
+		text-align: center;
+	}
+
+	.end :global(.store-badges) {
+		justify-content: center;
+		margin-top: 28px;
+	}
+
+	@media (max-width: 820px) {
+		.duo,
+		.hero-in {
+			grid-template-columns: 1fr;
+		}
+
+		.hero-in {
+			padding: 28px 0 84px;
+		}
+
+		.wardrobe,
+		.calls {
+			padding: 64px 0;
+		}
+
+		.friends,
+		.streak {
+			padding-top: 64px;
+		}
+
+		.streak .phone {
+			margin-top: 12px;
+		}
+
+		h1 {
+			-webkit-text-stroke-width: 8px;
+		}
+
+		section p {
+			font-size: 18px;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.grid {
+			grid-template-columns: repeat(3, 1fr);
+			gap: 10px;
+		}
+
+		.secrets {
+			grid-template-columns: repeat(2, 1fr);
+			max-width: 240px;
+			margin-top: 10px;
+		}
+
+		.grid li {
+			padding: 6px 4px 10px;
+			border-radius: 18px;
+		}
+
+		.grid strong {
+			font-size: 14px;
+		}
+
+		.grid span {
+			font-size: 12px;
+			line-height: 1.25;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.frog img {
+			animation: none;
+		}
+	}
+</style>

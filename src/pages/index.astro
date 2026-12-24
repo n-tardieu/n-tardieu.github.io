@@ -42,7 +42,7 @@ const jsonLd = {
 
 <Site
 	title="Nicolas Tardieu · Apps de bien-être pour iPhone et Android"
-	description="Coheria pour la cohérence cardiaque, Eau & Café pour l’eau et la caféine : des apps iPhone et Android sans pub, et des outils gratuits en ligne."
+	description="Coheria pour la cohérence cardiaque, Eau & Café pour l’eau et la caféine, Plouf pour boire avec une grenouille : des apps iPhone et Android sans pub, et des outils gratuits en ligne."
 	image="/apps/coheria/01-home.webp"
 	jsonLd={jsonLd}
 >
@@ -50,7 +50,7 @@ const jsonLd = {
 		<section class="intro wrap">
 			<h1 class="display" data-reveal>Des apps qui prennent soin de tes journées.</h1>
 			<ul class="facts" data-reveal style="--d: 0.12s">
-				<li><strong>2</strong> apps</li>
+				<li><strong>{APPS.length}</strong> apps</li>
 				<li>iPhone &amp; Android</li>
 				<li><strong>0</strong> pub</li>
 				<li>Tes données restent chez toi</li>
@@ -90,7 +90,7 @@ const jsonLd = {
 				<h2 id="guides" class="display">Guides</h2>
 				<p>
 					Des réponses claires et sourcées.
-					{APPS.map((a, i) => (
+					{APPS.filter((a) => GUIDES.some((g) => g.app === a.slug)).map((a, i) => (
 						<>
 							{i > 0 && ' · '}
 							<a href={`/${a.slug}/guides/`}>{a.name} →</a>
@@ -342,6 +342,30 @@ const jsonLd = {
 		color: #fff;
 	}
 
+	/* Plouf : troisième carte, sur toute la largeur */
+	.is-plouf {
+		grid-column: 1 / -1;
+		border: 3px solid #1e1e1c;
+		border-radius: 26px;
+		background: #5bbef5;
+		color: #1e1e1c;
+		font-family: 'Fredoka', system-ui, sans-serif;
+	}
+
+	.is-plouf h2 {
+		font-weight: 700;
+	}
+
+	.is-plouf .app-arrow {
+		border: 2.5px solid #1e1e1c;
+		border-radius: 50%;
+		background: #ffd54a;
+	}
+
+	.is-plouf .app-shots img {
+		width: min(44%, 280px);
+	}
+
 	/* Sections (journal) */
 	.tools {
 		margin-top: 96px;
@@ -379,6 +403,12 @@ const jsonLd = {
 		border-radius: 999px;
 		background: #ebe9ff;
 		color: #5b4bf5;
+	}
+
+	.is-plouf .price {
+		border: 2.5px solid #1e1e1c;
+		border-radius: 999px;
+		background: #ffd54a;
 	}
 
 	.is-eau-et-cafe .price {

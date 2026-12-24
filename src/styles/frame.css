@@ -239,6 +239,20 @@
 	border-color: var(--line);
 }
 
+.site.theme-plouf {
+	--paper: #f4f0fe;
+	--paper-2: #e5defa;
+	--ink: #1e1e1c;
+	--ink-2: #57545f;
+	--line: #cfc4f2;
+	--accent: #ffd54a;
+	--accent-ink: #1e1e1c;
+	--radius: 22px;
+	--header-bg: #5bbef5;
+	--sans: 'Fredoka', system-ui, sans-serif;
+	--narrow: 'Fredoka', system-ui, sans-serif;
+}
+
 /* Pages des mini-sites d'apps (fonctionnalités, tarifs, guides, à propos). */
 .site .ap-head {
 	max-width: 820px;
