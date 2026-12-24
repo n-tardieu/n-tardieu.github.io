@@ -1,0 +1,98 @@
+---
+// Le blog de Plouf : la liste de ses articles.
+import AppShell from '../../../layouts/AppShell.astro';
+import { PLOUF_BLOG } from '../../../data/ploufBlog';
+
+const day = (d: string) =>
+	new Date(`${d}T12:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<AppShell
+	app="plouf"
+	title="Le blog de Plouf"
+	description="Les secrets de la mare, les nouveaux costumes et les nouvelles de Plouf."
+	image="/apps/plouf/banniere.webp"
+	overHero
+>
+	<main>
+		<header>
+			<h1>Le blog de Plouf</h1>
+			<p>Les secrets de la mare et les nouvelles de la grenouille.</p>
+		</header>
+		<ul>
+			{
+				PLOUF_BLOG.map((p) => (
+					<li>
+						<a href={p.href}>
+							<small>{day(p.published)}</small>
+							<strong>{p.title}</strong>
+							<span>{p.description}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</main>
+</AppShell>
+
+<style>
+	header {
+		padding: 48px 16px 60px;
+		background: #5bbef5;
+		text-align: center;
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(40px, 6vw, 68px);
+		font-weight: 700;
+		line-height: 1.05;
+	}
+
+	header p {
+		margin: 12px 0 0;
+		font-size: 20px;
+		font-weight: 500;
+	}
+
+	ul {
+		display: grid;
+		gap: 20px;
+		width: min(720px, calc(100% - 32px));
+		margin: 40px auto 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li a {
+		display: grid;
+		gap: 6px;
+		padding: 22px 24px;
+		border: 3px solid var(--ink);
+		border-radius: 24px;
+		background: #fff;
+		box-shadow: 0 5px 0 var(--ink);
+		text-decoration: none;
+		transition: transform 0.2s ease;
+	}
+
+	li a:hover {
+		transform: translateY(-3px);
+	}
+
+	small,
+	span {
+		color: var(--ink-2);
+	}
+
+	small {
+		font-size: 15px;
+		font-weight: 500;
+	}
+
+	strong {
+		font-size: 26px;
+		font-weight: 700;
+		line-height: 1.15;
+	}
+</style>

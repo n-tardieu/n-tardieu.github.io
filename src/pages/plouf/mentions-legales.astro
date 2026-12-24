@@ -1,0 +1,83 @@
+---
+// Mentions légales de Plouf et de ce site (article 1-1 de la LCEN).
+// L'identité de l'éditeur se remplit dans src/data/legal.ts.
+import PloufPage from '../../layouts/PloufPage.astro';
+import { getApp } from '../../data/apps';
+import { PUBLISHER } from '../../data/legal';
+
+const { contact } = getApp('plouf');
+const lines = [
+	['Statut', PUBLISHER.status],
+	['Adresse', PUBLISHER.address],
+	['Téléphone', PUBLISHER.phone],
+	['SIREN', PUBLISHER.siren],
+	['TVA', PUBLISHER.vat],
+].filter(([, v]) => v);
+---
+
+<PloufPage title="Mentions légales · Plouf" description="Éditeur, hébergeurs et règles d’utilisation de Plouf.">
+	<section>
+		<h1>Mentions légales</h1>
+		<p class="updated">Dernière mise à jour : 24 décembre 2026</p>
+
+		<h2>Éditeur</h2>
+		<p>L’application Plouf et ce site sont édités par :</p>
+		<ul>
+			<li><strong>{PUBLISHER.name}</strong>, également directeur de la publication</li>
+			{
+				lines.map(([k, v]) => (
+					<li>
+						{k} : {v}
+					</li>
+				))
+			}
+			<li>E-mail : <a href={`mailto:${contact}`}>{contact}</a></li>
+		</ul>
+
+		<h2>Hébergeurs</h2>
+		<ul>
+			<li>
+				<strong>Ce site :</strong> GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.
+				<a href="https://support.github.com/contact">Contact</a>.
+			</li>
+			<li>
+				<strong>Les comptes et la mare :</strong> Supabase Pte. Ltd., Singapour. Données hébergées dans l’Union européenne
+				(Irlande). <a href="https://supabase.com/support">Contact</a>.
+			</li>
+		</ul>
+		<p>L’application est distribuée par l’App Store d’Apple et par Google Play.</p>
+
+		<h2>Santé</h2>
+		<p>
+			Plouf est une application de bien-être, pas un dispositif médical. Ses objectifs sont des repères pour un adulte en
+			bonne santé et ne remplacent pas l’avis d’un professionnel de santé.
+		</p>
+
+		<h2 id="mare">Règles de la mare</h2>
+		<p>
+			La mare est réservée aux personnes de 16 ans et plus. En y entrant, tu t’engages à choisir un prénom qui n’est ni
+			insultant, ni haineux, ni sexuel, et qui n’usurpe l’identité de personne, à ne pas harceler les autres et à ne pas
+			perturber le service. Un compte qui ne respecte pas ces règles peut être supprimé. Pour signaler quelqu’un, écris à
+			<a href={`mailto:${contact}`}>{contact}</a>.
+		</p>
+
+		<h2>Propriété</h2>
+		<p>
+			Le nom, la grenouille, les dessins, les textes et le code de Plouf appartiennent à leur éditeur, sauf les éléments
+			fournis par des tiers sous leur propre licence. Apple, App Store, Google et Google Play sont des marques de leurs
+			propriétaires.
+		</p>
+
+		<h2>Données personnelles et cookies</h2>
+		<p>
+			Les données de l’app sont décrites dans la <a href="/plouf/confidentialite/">politique de confidentialité</a>. Ce site
+			n’utilise ni cookie de suivi ni mesure d’audience. Pour afficher les pages, ton adresse IP est transmise à GitHub, qui
+			les héberge, et à Google, qui fournit les polices de caractères.
+		</p>
+
+		<h2>Droit applicable</h2>
+		<p>
+			Ces mentions sont soumises au droit français, sans te priver des protections prévues par la loi du pays où tu vis.
+		</p>
+	</section>
+</PloufPage>

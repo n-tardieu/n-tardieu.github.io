@@ -1,0 +1,269 @@
+---
+// Politique de confidentialité de Plouf, demandée par l'App Store et Google Play.
+// À garder en accord avec l'écran « Confidentialité » de l'app (plouf/src/screens/Info.tsx).
+import PloufPage from '../../layouts/PloufPage.astro';
+import { getApp } from '../../data/apps';
+
+const { contact } = getApp('plouf');
+const mail = `mailto:${contact}?subject=Plouf`;
+---
+
+<PloufPage
+	title="Confidentialité · Plouf"
+	description="Ce que Plouf enregistre, où ça va, et comment tout effacer. Pas de publicité, pas de mesure d’audience."
+	english
+>
+	<section id="fr">
+		<h1>Confidentialité</h1>
+		<p class="updated">Dernière mise à jour : 24 décembre 2026</p>
+		<p class="short">
+			<strong>En bref :</strong> pas de publicité, pas de mesure d’audience, pas de revente. Ce que tu notes reste sur ton
+			téléphone. Une partie va sur notre serveur seulement si tu te connectes pour retrouver tes amis.
+		</p>
+
+		<h2>Qui est responsable</h2>
+		<p>
+			Plouf est éditée par Nicolas Tardieu, développeur indépendant, responsable du traitement de tes données. Pour toute
+			question : <a href={mail}>{contact}</a>. Voir aussi les <a href="/plouf/mentions-legales/">mentions légales</a>.
+		</p>
+
+		<h2>Ce qui reste sur ton téléphone</h2>
+		<ul>
+			<li>ton prénom si tu le donnes, ton poids et ton niveau d’activité, qui servent à calculer ton objectif ;</li>
+			<li>tes boissons, ton historique et ta série ;</li>
+			<li>tes costumes, tes rappels et tes réglages.</li>
+		</ul>
+		<p>
+			Si ton téléphone est sauvegardé par iCloud ou Google, cette sauvegarde les contient aussi. Ton poids et ton niveau
+			d’activité ne sont jamais envoyés à notre serveur.
+		</p>
+
+		<h2>Si tu te connectes pour entrer dans la mare</h2>
+		<p>
+			Les amis en ligne sont facultatifs et désactivés au départ. Pour les activer, tu te connectes avec Apple ou Google.
+			Nous gardons alors sur notre serveur :
+		</p>
+		<ul>
+			<li>
+				<strong>ton compte :</strong> ton adresse e-mail (ou l’adresse masquée fournie par Apple), un identifiant technique,
+				le service utilisé et les dates de connexion. Google transmet aussi ton nom et le lien de ta photo de profil : ils
+				sont enregistrés avec le compte, mais Plouf ne les utilise pas et ne les montre à personne ;
+			</li>
+			<li>
+				<strong>ta grenouille :</strong> le prénom choisi dans Plouf, ton code ami, ton costume, ton objectif, ce que tu as
+				bu dans la journée et ta série ;
+			</li>
+			<li><strong>tes liens :</strong> ta liste d’amis et les coâs envoyés et reçus ;</li>
+			<li>
+				<strong>tes notifications, si tu les acceptes :</strong> l’adresse de notification de ton téléphone et ta langue.
+			</li>
+		</ul>
+		<p>
+			Les amis de ta liste voient ton prénom, ton costume, ton objectif, ta journée et ta série. Ils ne voient jamais ton
+			adresse e-mail. Tu peux retirer un ami à tout moment.
+		</p>
+
+		<h2>Pourquoi nous en avons le droit</h2>
+		<p>
+			Nous utilisons ces données pour fournir la fonction que tu demandes : te connecter, montrer ta journée à tes amis et
+			transmettre les coâs. Les notifications reposent sur ton accord, que tu peux retirer dans les réglages du téléphone.
+			Une limite sur les essais de codes amis protège le service contre les abus. Rien ne sert à la publicité ni au
+			profilage.
+		</p>
+
+		<h2>Qui d’autre y touche</h2>
+		<ul>
+			<li>
+				<strong>Supabase</strong> héberge le compte et la mare, dans l’Union européenne (Irlande).
+				<a href="https://supabase.com/privacy">Sa politique</a>.
+			</li>
+			<li>
+				<strong>Expo</strong>, puis <strong>Apple</strong> ou <strong>Google</strong>, acheminent les notifications de tes
+				amis. Ils reçoivent l’adresse de notification et le texte affiché, qui peut contenir un prénom.
+				<a href="https://expo.dev/privacy">Politique d’Expo</a>.
+			</li>
+			<li><strong>Apple</strong> ou <strong>Google</strong> vérifient ton identité quand tu te connectes.</li>
+		</ul>
+		<p>
+			Comme pour tout service en ligne, ces prestataires voient passer ton adresse IP et peuvent la garder un temps dans
+			leurs journaux techniques. Certains sont établis hors de l’Union européenne, notamment aux États-Unis et à Singapour
+			; ces transferts sont encadrés par les clauses types de la Commission européenne ou un mécanisme équivalent. Nous ne
+			vendons ni ne cédons tes données.
+		</p>
+
+		<h2>Ce que l’app demande au téléphone</h2>
+		<ul>
+			<li>
+				<strong>L’appareil photo</strong>, seulement pour lire le QR code d’un ami. Aucune image n’est gardée ni envoyée.
+			</li>
+			<li>
+				<strong>Les notifications</strong>, pour les rappels, programmés sur ton téléphone, et pour les coâs de tes amis.
+			</li>
+			<li><strong>Les capteurs de mouvement</strong>, pour animer l’eau et noter un verre d’une secousse. Rien n’est envoyé.</li>
+		</ul>
+		<p>Plouf ne lit ni ta position, ni tes contacts, ni Apple Santé, ni Santé Connect.</p>
+
+		<h2>Combien de temps</h2>
+		<ul>
+			<li>Sur ton téléphone : jusqu’à ce que tu effaces tes données ou que tu supprimes l’app.</li>
+			<li>
+				Sur notre serveur : tant que ton compte existe. Seule ta journée la plus récente y est gardée, pas ton historique.
+			</li>
+			<li>
+				Après suppression : l’effacement est immédiat dans la base. Une copie peut rester un temps limité dans les
+				sauvegardes et journaux techniques de l’hébergeur.
+			</li>
+		</ul>
+
+		<h2>Tes droits et l’effacement</h2>
+		<ul>
+			<li><strong>Copie :</strong> Paramètres › Exporter mon historique.</li>
+			<li>
+				<strong>Compte :</strong> Paramètres › Mon compte › Supprimer mon compte. Sans l’app, suis
+				<a href="/plouf/supprimer-mon-compte/">cette page</a>.
+			</li>
+			<li><strong>Tout :</strong> Paramètres › Tout effacer supprime les données du téléphone et le compte.</li>
+		</ul>
+		<p>
+			Le compte peut être commun avec une autre app du même éditeur, comme Coheria. Dans ce cas, supprimer ton compte Plouf
+			efface tout ce qui appartient à Plouf, et la connexion reste pour l’autre app.
+		</p>
+		<p>
+			Tu as aussi le droit d’accéder à tes données, de les corriger, de les récupérer, d’en limiter l’usage ou de t’y
+			opposer. Écris à <a href={mail}>{contact}</a> : nous répondons sous un mois. Si la réponse ne te convient pas, tu peux
+			saisir la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.
+		</p>
+
+		<h2>Âge</h2>
+		<p>
+			Plouf n’est pas conçue pour les enfants, et la mare est réservée aux personnes de 16 ans et plus. Si tu penses qu’un
+			enfant plus jeune a créé un compte, écris-nous et nous l’effacerons.
+		</p>
+
+		<h2>Si cette page change</h2>
+		<p>Nous la mettrons à jour, avec sa date, avant de traiter tes données autrement.</p>
+	</section>
+
+	<section id="en" lang="en">
+		<h1>Privacy</h1>
+		<p class="updated">Last updated: December 24, 2026</p>
+		<p class="short">
+			<strong>In short:</strong> no ads, no analytics, no selling your data. What you log stays on your phone. Part of it
+			goes to our server only if you sign in to find your friends.
+		</p>
+
+		<h2>Who is responsible</h2>
+		<p>
+			Plouf is published by Nicolas Tardieu, an independent developer based in France and the controller of your data. For
+			any question: <a href={mail}>{contact}</a>. See also the <a href="/plouf/mentions-legales/">legal notice</a> (in
+			French).
+		</p>
+
+		<h2>What stays on your phone</h2>
+		<ul>
+			<li>your name if you give it, your weight and activity level, used to work out your goal;</li>
+			<li>your drinks, history and streak;</li>
+			<li>your costumes, reminders and settings.</li>
+		</ul>
+		<p>
+			If your phone is backed up by iCloud or Google, that backup contains them too. Your weight and activity level are
+			never sent to our server.
+		</p>
+
+		<h2>If you sign in to join the pond</h2>
+		<p>
+			Online friends are optional and off to begin with. To turn them on, you sign in with Apple or Google. We then keep on
+			our server:
+		</p>
+		<ul>
+			<li>
+				<strong>your account:</strong> your email address (or the hidden address Apple provides), a technical identifier,
+				the service used and sign-in dates. Google also passes on your name and the link to your profile picture: they are
+				stored with the account, but Plouf doesn’t use them or show them to anyone;
+			</li>
+			<li>
+				<strong>your frog:</strong> the name chosen in Plouf, your friend code, costume, goal, what you drank today and your
+				streak;
+			</li>
+			<li><strong>your links:</strong> your friends list and the croaks you send and receive;</li>
+			<li><strong>your notifications, if you allow them:</strong> your phone’s notification address and your language.</li>
+		</ul>
+		<p>
+			Friends on your list see your name, costume, goal, day and streak. They never see your email address. You can remove
+			a friend at any time.
+		</p>
+
+		<h2>Why we are allowed to</h2>
+		<p>
+			We use this data to provide the feature you ask for: signing you in, showing your day to your friends and delivering
+			croaks. Notifications rely on your consent, which you can withdraw in your phone’s settings. A limit on friend code
+			attempts protects the service from abuse. Nothing is used for advertising or profiling.
+		</p>
+
+		<h2>Who else handles it</h2>
+		<ul>
+			<li>
+				<strong>Supabase</strong> hosts the account and the pond in the European Union (Ireland).
+				<a href="https://supabase.com/privacy">Its policy</a>.
+			</li>
+			<li>
+				<strong>Expo</strong>, then <strong>Apple</strong> or <strong>Google</strong>, deliver your friends’ notifications.
+				They receive the notification address and the text shown, which may include a first name.
+				<a href="https://expo.dev/privacy">Expo’s policy</a>.
+			</li>
+			<li><strong>Apple</strong> or <strong>Google</strong> check your identity when you sign in.</li>
+		</ul>
+		<p>
+			As with any online service, these providers see your IP address and may keep it for a time in their technical logs.
+			Some are based outside the European Union, notably in the United States and Singapore; these transfers are covered by
+			the European Commission’s standard contractual clauses or an equivalent mechanism. We never sell or hand over your
+			data.
+		</p>
+
+		<h2>What the app asks your phone for</h2>
+		<ul>
+			<li><strong>The camera</strong>, only to read a friend’s QR code. No image is kept or sent.</li>
+			<li><strong>Notifications</strong>, for reminders, scheduled on your phone, and for croaks from friends.</li>
+			<li><strong>Motion sensors</strong>, to animate the water and log a glass with a shake. Nothing is sent.</li>
+		</ul>
+		<p>Plouf doesn’t read your location, your contacts, Apple Health or Health Connect.</p>
+
+		<h2>How long</h2>
+		<ul>
+			<li>On your phone: until you erase your data or delete the app.</li>
+			<li>On our server: as long as your account exists. Only your latest day is kept there, not your history.</li>
+			<li>
+				After deletion: data is erased from the database immediately. A copy may remain for a limited time in the host’s
+				backups and technical logs.
+			</li>
+		</ul>
+
+		<h2>Your rights and deletion</h2>
+		<ul>
+			<li><strong>Copy:</strong> Settings › Export my history.</li>
+			<li>
+				<strong>Account:</strong> Settings › My account › Delete my account. Without the app, follow
+				<a href="/plouf/supprimer-mon-compte/#en">this page</a>.
+			</li>
+			<li><strong>Everything:</strong> Settings › Erase everything removes the data on your phone and the account.</li>
+		</ul>
+		<p>
+			The account may be shared with another app by the same publisher, such as Coheria. In that case, deleting your Plouf
+			account erases everything that belongs to Plouf, and the sign-in remains for the other app.
+		</p>
+		<p>
+			You also have the right to access, correct, retrieve, restrict or object to the use of your data. Write to
+			<a href={mail}>{contact}</a>: we reply within a month. If the answer doesn’t suit you, you can complain to your data
+			protection authority, which in France is the <a href="https://www.cnil.fr/en">CNIL</a>.
+		</p>
+
+		<h2>Age</h2>
+		<p>
+			Plouf is not designed for children, and the pond is for people aged 16 and over. If you think a younger child has
+			created an account, write to us and we will erase it.
+		</p>
+
+		<h2>If this page changes</h2>
+		<p>We will update it, with its date, before handling your data differently.</p>
+	</section>
+</PloufPage>

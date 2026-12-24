@@ -95,6 +95,7 @@ const themeColor = { coheria: '#FCE3CE', 'eau-et-cafe': '#F5F4EF', plouf: '#5BBE
 					<p class="head">Aide</p>
 					{app.support && <a href={app.support}>Assistance</a>}
 					{app.privacy && <a href={app.privacy}>Confidentialité</a>}
+					{app.legal?.map((p) => <a href={p.href}>{p.label}</a>)}
 					<a href={`mailto:${app.contact}`}>Écrire</a>
 				</div>
 				<div>

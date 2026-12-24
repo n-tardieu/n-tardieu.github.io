@@ -1,0 +1,88 @@
+---
+// Suppression du compte sans l'app : Google Play demande l'adresse de cette page
+// (Sécurité des données › Suppression du compte).
+import PloufPage from '../../layouts/PloufPage.astro';
+import { getApp } from '../../data/apps';
+
+const { contact } = getApp('plouf');
+const fr = `mailto:${contact}?subject=${encodeURIComponent('Plouf : supprimer mon compte')}&body=${encodeURIComponent('Bonjour,\n\nJe demande la suppression de mon compte Plouf et de ses données.\n\nJ’écris depuis l’adresse du compte.')}`;
+const en = `mailto:${contact}?subject=${encodeURIComponent('Plouf: delete my account')}&body=${encodeURIComponent('Hello,\n\nPlease delete my Plouf account and its data.\n\nI am writing from the account’s email address.')}`;
+---
+
+<PloufPage
+	title="Supprimer mon compte · Plouf"
+	description="Comment supprimer ton compte Plouf et ses données, depuis l’app ou par e-mail."
+	english
+>
+	<section id="fr">
+		<h1>Supprimer mon compte Plouf</h1>
+		<p class="updated">Tu n’as un compte que si tu t’es connecté avec Apple ou Google pour entrer dans la mare.</p>
+
+		<h2>Depuis l’app</h2>
+		<ol>
+			<li>Ouvre Plouf, puis Paramètres.</li>
+			<li>Touche « Mon compte », puis « Supprimer mon compte ».</li>
+			<li>Confirme. C’est immédiat et définitif.</li>
+		</ol>
+
+		<h2>Sans l’app</h2>
+		<p>
+			<a href={fr}>Écris à {contact}</a> depuis l’adresse e-mail de ton compte. Si Apple a masqué ton adresse, indique ton
+			prénom et ton code ami. Nous effaçons le compte et te répondons sous 30 jours au plus.
+		</p>
+
+		<h2>Ce qui est effacé</h2>
+		<ul>
+			<li>ta grenouille : prénom, code ami, costume, objectif, journée et série ;</li>
+			<li>ta liste d’amis, les coâs envoyés et reçus ;</li>
+			<li>l’adresse de notification de ton téléphone ;</li>
+			<li>ton compte de connexion : adresse e-mail et identifiant, avec le nom et la photo transmis par Google.</li>
+		</ul>
+
+		<h2>Ce qui reste</h2>
+		<ul>
+			<li>Ton historique et tes costumes restent sur ton téléphone. Pour les effacer : Paramètres › Tout effacer.</li>
+			<li>
+				Si tu utilises le même compte dans une autre app du même éditeur, comme Coheria, la connexion est gardée pour elle.
+				Tout ce qui appartient à Plouf est effacé.
+			</li>
+			<li>Une copie peut rester un temps limité dans les sauvegardes et journaux techniques de l’hébergeur.</li>
+		</ul>
+	</section>
+
+	<section id="en" lang="en">
+		<h1>Delete my Plouf account</h1>
+		<p class="updated">You only have an account if you signed in with Apple or Google to join the pond.</p>
+
+		<h2>From the app</h2>
+		<ol>
+			<li>Open Plouf, then Settings.</li>
+			<li>Tap “My account”, then “Delete my account”.</li>
+			<li>Confirm. It is immediate and permanent.</li>
+		</ol>
+
+		<h2>Without the app</h2>
+		<p>
+			<a href={en}>Write to {contact}</a> from your account’s email address. If Apple hid your address, give your name and
+			friend code. We erase the account and reply within 30 days at most.
+		</p>
+
+		<h2>What is erased</h2>
+		<ul>
+			<li>your frog: name, friend code, costume, goal, day and streak;</li>
+			<li>your friends list, the croaks you sent and received;</li>
+			<li>your phone’s notification address;</li>
+			<li>your sign-in account: email address and identifier, with the name and picture passed on by Google.</li>
+		</ul>
+
+		<h2>What remains</h2>
+		<ul>
+			<li>Your history and costumes stay on your phone. To erase them: Settings › Erase everything.</li>
+			<li>
+				If you use the same account in another app by the same publisher, such as Coheria, the sign-in is kept for that app.
+				Everything that belongs to Plouf is erased.
+			</li>
+			<li>A copy may remain for a limited time in the host’s backups and technical logs.</li>
+		</ul>
+	</section>
+</PloufPage>

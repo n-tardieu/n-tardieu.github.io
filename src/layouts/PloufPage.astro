@@ -1,0 +1,106 @@
+---
+// Gabarit des pages d'aide et légales de Plouf : confidentialité, assistance,
+// suppression du compte, mentions légales.
+import AppShell from './AppShell.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	/** La page contient aussi une version anglaise, dans une section #en. */
+	english?: boolean;
+}
+const { title, description, english = false } = Astro.props;
+---
+
+<AppShell app="plouf" title={title} description={description} image="/apps/plouf/banniere.webp">
+	<main class="doc">
+		{
+			english && (
+				<nav aria-label="Langue">
+					<a href="#fr">Français</a>
+					<a href="#en" lang="en">
+						English
+					</a>
+				</nav>
+			)
+		}
+		<slot />
+	</main>
+</AppShell>
+
+<style>
+	.doc {
+		width: min(720px, calc(100% - 32px));
+		margin: 0 auto;
+		padding-top: 36px;
+		font-size: 18px;
+		line-height: 1.6;
+	}
+
+	nav {
+		display: flex;
+		gap: 10px;
+		margin-bottom: 24px;
+	}
+
+	nav a {
+		padding: 6px 16px;
+		border: 3px solid var(--ink);
+		border-radius: 999px;
+		background: #fff;
+		font-size: 16px;
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	.doc :global(section) {
+		scroll-margin-top: 90px;
+	}
+
+	.doc :global(section + section) {
+		margin-top: 72px;
+		padding-top: 40px;
+		border-top: 3px solid var(--ink);
+	}
+
+	.doc :global(h1) {
+		margin: 0;
+		font-size: clamp(36px, 5.6vw, 54px);
+		font-weight: 700;
+		line-height: 1.08;
+	}
+
+	.doc :global(.updated) {
+		margin: 10px 0 24px;
+		color: var(--ink-2);
+		font-size: 16px;
+	}
+
+	.doc :global(h2) {
+		margin: 40px 0 8px;
+		font-size: 26px;
+		font-weight: 700;
+		line-height: 1.2;
+	}
+
+	.doc :global(p),
+	.doc :global(ul),
+	.doc :global(ol) {
+		margin: 0 0 14px;
+	}
+
+	.doc :global(li) {
+		margin-bottom: 6px;
+	}
+
+	.doc :global(.short) {
+		padding: 18px 22px;
+		border: 3px solid var(--ink);
+		border-radius: 24px;
+		background: #ffd54a;
+	}
+
+	.doc :global(a) {
+		overflow-wrap: anywhere;
+	}
+</style>

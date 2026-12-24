@@ -31,6 +31,8 @@ export interface AppEntry {
 	/** Pages légale et d'aide, ou null tant qu'elles n'existent pas. */
 	privacy: string | null;
 	support: string | null;
+	/** Autres pages légales, listées dans le pied de page. */
+	legal?: { href: string; label: string }[];
 	/** Adresse d'assistance, qui reçoit aussi la liste d'attente. */
 	contact: string;
 	/** Menu propre à l'app, si elle n'a pas les pages habituelles (voir appPages). */
@@ -91,13 +93,18 @@ export const APPS: AppEntry[] = [
 		surface: '#E5DEFA',
 		ink: '#1E1E1C',
 		stores: { ios: null, iosId: null, android: null },
-		privacy: null,
-		support: null,
+		privacy: '/plouf/confidentialite/',
+		support: '/plouf/assistance/',
+		legal: [
+			{ href: '/plouf/supprimer-mon-compte/', label: 'Supprimer mon compte' },
+			{ href: '/plouf/mentions-legales/', label: 'Mentions légales' },
+		],
 		contact: 'ntardieu.contact@gmail.com',
 		pages: [
 			{ href: '/plouf/#costumes', label: 'Costumes' },
 			{ href: '/plouf/#mare', label: 'La mare' },
 			{ href: '/plouf/#questions', label: 'Questions' },
+			{ href: '/plouf/blog/', label: 'Blog' },
 		],
 	},
 ];

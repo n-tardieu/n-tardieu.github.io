@@ -6,6 +6,7 @@ export default defineConfig({
     site: 'https://n-tardieu.github.io',
     redirects: {
         '/guides': '/',
+        '/journal/plouf-costumes-secrets': '/plouf/blog/costumes-secrets/',
         '/coheria/privacy-fr': '/privacy#fr',
         '/coheria/privacy-en': '/privacy#en',
         '/coherence-cardiaque/methode-365': '/coheria/guides/methode-365/',

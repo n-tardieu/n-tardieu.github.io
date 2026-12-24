@@ -1,0 +1,95 @@
+---
+// Page d'assistance (« URL d'assistance » dans App Store Connect).
+import PloufPage from '../../layouts/PloufPage.astro';
+import { getApp } from '../../data/apps';
+
+const { contact } = getApp('plouf');
+const mail = `mailto:${contact}?subject=Plouf`;
+---
+
+<PloufPage
+	title="Assistance · Plouf"
+	description="Besoin d’aide avec Plouf ? Les réponses aux questions fréquentes, et une adresse pour écrire."
+	english
+>
+	<section id="fr">
+		<h1>Assistance</h1>
+		<p class="updated">Une question, un souci, une idée ? Je réponds sous quelques jours.</p>
+		<p class="short">
+			<strong>Écris-moi :</strong> <a href={mail}>{contact}</a><br />
+			Précise ton téléphone et la version de Plouf, affichée en bas des paramètres.
+		</p>
+
+		<h2>Je ne reçois pas les rappels</h2>
+		<p>
+			Vérifie que les notifications de Plouf sont autorisées dans les réglages du téléphone, puis que les rappels sont
+			activés dans l’app. Un mode Concentration ou Ne pas déranger peut aussi les masquer.
+		</p>
+
+		<h2>J’ai oublié de noter un verre</h2>
+		<p>Dans Activité, touche le jour concerné pour ajouter ou retirer une boisson.</p>
+
+		<h2>Je change de téléphone</h2>
+		<p>
+			Reconnecte-toi avec le même compte Apple ou Google pour retrouver tes amis. L’historique et les costumes vivent sur
+			le téléphone : ils suivent si tu restaures sa sauvegarde iCloud ou Google.
+		</p>
+
+		<h2>Un ami m’embête ou a un prénom déplacé</h2>
+		<p>
+			Retire-le de ta liste : il ne voit plus ta journée et ne peut plus t’envoyer de coâ ni t’ajouter de nouveau. Pour le
+			signaler, <a href={mail}>écris-moi</a> avec son prénom. Un compte qui ne respecte pas les
+			<a href="/plouf/mentions-legales/#mare">règles de la mare</a> peut être supprimé.
+		</p>
+
+		<h2>Supprimer mon compte ou mes données</h2>
+		<p>La marche à suivre est <a href="/plouf/supprimer-mon-compte/">sur cette page</a>.</p>
+
+		<h2>Combien dois-je boire ?</h2>
+		<p>
+			L’objectif de Plouf est un repère pour un adulte en bonne santé, pas un avis médical. En cas de maladie des reins, du
+			cœur ou du foie, de traitement, de grossesse ou d’allaitement, demande à ton médecin.
+		</p>
+		<p>Voir aussi la <a href="/plouf/confidentialite/">politique de confidentialité</a>.</p>
+	</section>
+
+	<section id="en" lang="en">
+		<h1>Support</h1>
+		<p class="updated">A question, a problem, an idea? I reply within a few days.</p>
+		<p class="short">
+			<strong>Write to me:</strong> <a href={mail}>{contact}</a><br />
+			Mention your phone and the Plouf version, shown at the bottom of the settings.
+		</p>
+
+		<h2>I don’t get reminders</h2>
+		<p>
+			Check that Plouf’s notifications are allowed in your phone’s settings, then that reminders are on in the app. A Focus
+			or Do Not Disturb mode can also hide them.
+		</p>
+
+		<h2>I forgot to log a glass</h2>
+		<p>In Activity, tap the day to add or remove a drink.</p>
+
+		<h2>I’m changing phones</h2>
+		<p>
+			Sign in with the same Apple or Google account to find your friends again. Your history and costumes live on the phone:
+			they follow if you restore its iCloud or Google backup.
+		</p>
+
+		<h2>A friend bothers me or has an offensive name</h2>
+		<p>
+			Remove them from your list: they no longer see your day and can’t send you croaks or add you again. To report them,
+			<a href={mail}>write to me</a> with their name. Accounts that are abusive can be deleted.
+		</p>
+
+		<h2>Delete my account or data</h2>
+		<p>The steps are <a href="/plouf/supprimer-mon-compte/#en">on this page</a>.</p>
+
+		<h2>How much should I drink?</h2>
+		<p>
+			Plouf’s goal is a guide for a healthy adult, not medical advice. If you have kidney, heart or liver disease, take
+			medication, are pregnant or are breastfeeding, ask your doctor.
+		</p>
+		<p>See also the <a href="/plouf/confidentialite/#en">privacy policy</a>.</p>
+	</section>
+</PloufPage>

@@ -3,15 +3,17 @@ import type { APIRoute } from 'astro';
 import { APPS, appPages } from '../data/apps';
 import { GUIDES } from '../data/guides';
 import { JOURNAL } from '../data/journal';
+import { PLOUF_BLOG } from '../data/ploufBlog';
 
 export const GET: APIRoute = ({ site }) => {
 	const paths = [
 		'/',
 		'/a-propos/',
-		...APPS.flatMap((app) => [`/${app.slug}/`, ...appPages(app).map((p) => p.href), app.privacy, app.support])
+		...APPS.flatMap((app) => [`/${app.slug}/`, ...appPages(app).map((p) => p.href), app.privacy, app.support, ...(app.legal ?? []).map((p) => p.href)])
 			.filter((p): p is string => p !== null && !p.includes('#')),
 		...GUIDES.map((g) => g.href),
 		...JOURNAL.map((p) => p.href),
+		...PLOUF_BLOG.map((p) => p.href),
 	];
 	const urls = paths.map((p) => `<url><loc>${new URL(p, site).href}</loc></url>`).join('');
 	return new Response(
