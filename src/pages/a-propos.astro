@@ -1,7 +1,7 @@
 ---
 // Page auteur : qui fait les apps, comment les contenus sont écrits et sourcés.
 import Site from '../layouts/Site.astro';
-import { APPS } from '../data/apps';
+import { VISIBLE_APPS } from '../data/apps';
 import SupportPanel from '../components/SupportPanel.astro';
 import HelloLines from '../components/HelloLines.astro';
 
@@ -22,7 +22,7 @@ const jsonLd = {
 
 <Site
 	title="Nicolas Tardieu, développeur d’apps de bien-être"
-	description="Qui fait Coheria et Eau & Café, comment les contenus du site sont écrits et sourcés, et comment me contacter."
+	description="Qui fait Coheria, Plouf et Vicky, comment les contenus du site sont écrits et sourcés, et comment me contacter."
 	jsonLd={jsonLd}
 >
 	<main class="about wrap">
@@ -35,15 +35,15 @@ const jsonLd = {
 					apps pour iPhone et Android, depuis la France.
 				</p>
 				<p>
-					Mes apps partent toutes d’un geste simple de la journée : respirer quelques minutes, penser à boire, mieux placer
-					son dernier café. J’essaie de les faire courtes, belles et respectueuses : pas de publicité, pas de compte
+					Mes apps partent toutes d’un geste simple de la journée : respirer quelques minutes, penser à boire, aérer
+					chez soi. J’essaie de les faire courtes, belles et respectueuses : pas de publicité, pas de compte
 					obligatoire, et tes données restent sur ton téléphone.
 				</p>
 
 				<h2>Mes apps</h2>
 				<ul class="apps">
 					{
-						APPS.map((a) => (
+						VISIBLE_APPS.map((a) => (
 							<li>
 								<img src={a.icon} alt="" width="48" height="48" />
 								<a href={`/${a.slug}`}>
@@ -55,15 +55,11 @@ const jsonLd = {
 					}
 				</ul>
 
-				<h2>Comment j’écris les guides et les outils</h2>
+				<h2>Comment j’écris les guides</h2>
 				<ul>
 					<li>
 						<strong>Des sources citées</strong> en bas de chaque page : autorités sanitaires (EFSA, ANSES), études publiées,
 						ouvrages de référence.
-					</li>
-					<li>
-						<strong>Les mêmes calculs que dans les apps</strong> : les outils du site reprennent exactement les formules
-						d’Eau &amp; Café, formule affichée.
 					</li>
 					<li>
 						<strong>Des repères, pas des promesses</strong> : je parle d’estimations et d’observations. Ces contenus ne
@@ -80,7 +76,7 @@ const jsonLd = {
 				<p class="label">Assistance des apps</p>
 				<p>
 					Coheria : <a href="mailto:coheria.contact@gmail.com">coheria.contact@gmail.com</a><br />
-					Eau &amp; Café : <a href="mailto:ntardieu.contact@gmail.com">ntardieu.contact@gmail.com</a>
+					Plouf et Vicky : <a href="mailto:ntardieu.contact@gmail.com">ntardieu.contact@gmail.com</a>
 				</p>
 				<p class="label">Ailleurs</p>
 				<p><a href="https://github.com/n-tardieu" rel="me noopener" target="_blank">GitHub</a></p>

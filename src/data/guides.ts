@@ -1,6 +1,8 @@
 // Les guides et outils du site. Le hub, l'index /guides, les liens « À lire
 // aussi » et le sitemap lisent tous ce fichier : une nouvelle page = une entrée ici.
 
+import { VISIBLE_APPS } from './apps';
+
 export type GuideKind = 'outil' | 'guide';
 export type Topic = 'coherence-cardiaque' | 'cafeine' | 'hydratation';
 
@@ -124,6 +126,9 @@ export const GUIDES: Guide[] = [
 		minutes: 6,
 	},
 ];
+
+/** Les guides montrés dans le portfolio : ceux des apps visibles. */
+export const VISIBLE_GUIDES = GUIDES.filter((g) => VISIBLE_APPS.some((a) => a.slug === g.app));
 
 export function guidesFor(topic: Topic, exceptHref?: string): Guide[] {
 	return GUIDES.filter((g) => g.topic === topic && g.href !== exceptHref);

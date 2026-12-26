@@ -37,6 +37,8 @@ export interface AppEntry {
 	contact: string;
 	/** Menu propre à l'app, si elle n'a pas les pages habituelles (voir appPages). */
 	pages?: { href: string; label: string }[];
+	/** Retirée du portfolio (accueil, à propos, pieds de page) : ses pages restent en ligne, les stores y renvoient. */
+	hidden?: boolean;
 }
 
 export type AppSlug = 'coheria' | 'eau-et-cafe' | 'plouf' | 'openwindowcat';
@@ -64,6 +66,7 @@ export const APPS: AppEntry[] = [
 	},
 	{
 		slug: 'eau-et-cafe',
+		hidden: true,
 		name: 'Eau, Art & Café',
 		tagline: 'Ton eau et ton café en un geste, l’heure de ton dernier café, et une œuvre d’art par jour.',
 		category: 'Eau et caféine',
@@ -132,6 +135,9 @@ export const APPS: AppEntry[] = [
 		],
 	},
 ];
+
+/** Les apps montrées dans le portfolio. */
+export const VISIBLE_APPS = APPS.filter((a) => !a.hidden);
 
 export function getApp(slug: string): AppEntry {
 	const app = APPS.find((a) => a.slug === slug);

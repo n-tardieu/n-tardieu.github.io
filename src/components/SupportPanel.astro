@@ -8,14 +8,14 @@
 // Noter et écrire un avis proposent un bouton par store (App Store, Google Play) ;
 // une app pas encore publiée propose la liste d'attente.
 import AppPicker from './AppPicker.astro';
-import { APPS, KOFI_URL, getApp, waitlistHref } from '../data/apps';
+import { VISIBLE_APPS, KOFI_URL, getApp, waitlistHref } from '../data/apps';
 
 interface Props {
 	app?: 'coheria' | 'eau-et-cafe';
 }
 
 const { app: only } = Astro.props;
-const apps = only ? [getApp(only)] : APPS;
+const apps = only ? [getApp(only)] : VISIBLE_APPS;
 const site = Astro.site!;
 const data = apps.map((a) => ({
 	slug: a.slug,

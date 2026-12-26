@@ -6,7 +6,7 @@
 import Base from './Base.astro';
 import Reveal from '../components/Reveal.astro';
 import SharePage from '../components/SharePage.astro';
-import { APPS, appPages, getApp, waitlistHref, type AppSlug } from '../data/apps';
+import { VISIBLE_APPS, appPages, getApp, waitlistHref, type AppSlug } from '../data/apps';
 import '../styles/frame.css';
 
 interface Props {
@@ -25,7 +25,7 @@ const pages = appPages(app);
 const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const waitlist = waitlistHref(app);
 const hasStore = Boolean(app.stores.ios || app.stores.android);
-const others = APPS.filter((a) => a.slug !== slug);
+const others = VISIBLE_APPS.filter((a) => a.slug !== slug);
 const fonts = {
 	coheria: undefined,
 	'eau-et-cafe': 'family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@500;600;700',

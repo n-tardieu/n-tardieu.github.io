@@ -2,10 +2,10 @@
 import AppShell from '../../layouts/AppShell.astro';
 import StoreButtons from '../../components/StoreButtons.astro';
 import SupportPanel from '../../components/SupportPanel.astro';
-import { APPS, getApp } from '../../data/apps';
+import { VISIBLE_APPS, getApp } from '../../data/apps';
 
 const app = getApp('coheria');
-const others = APPS.filter((a) => a.slug !== 'coheria');
+const others = VISIBLE_APPS.filter((a) => a.slug !== 'coheria');
 ---
 
 <AppShell

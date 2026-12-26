@@ -1,21 +1,25 @@
 ---
 import SharePage from './SharePage.astro';
-import { APPS } from '../data/apps';
-import { GUIDES } from '../data/guides';
+import { VISIBLE_APPS } from '../data/apps';
+import { VISIBLE_GUIDES } from '../data/guides';
 
-const tools = GUIDES.filter((g) => g.kind === 'outil');
+const tools = VISIBLE_GUIDES.filter((g) => g.kind === 'outil');
 ---
 
 <footer class="site-footer">
 	<div class="cols">
 		<div>
 			<p class="head">Apps</p>
-			{APPS.map((a) => <a href={`/${a.slug}`}>{a.name}</a>)}
+			{VISIBLE_APPS.map((a) => <a href={`/${a.slug}`}>{a.name}</a>)}
 		</div>
-		<div>
-			<p class="head">Outils gratuits</p>
-			{tools.map((t) => <a href={t.href}>{t.title}</a>)}
-		</div>
+		{
+			tools.length > 0 && (
+				<div>
+					<p class="head">Outils gratuits</p>
+					{tools.map((t) => <a href={t.href}>{t.title}</a>)}
+				</div>
+			)
+		}
 		<div>
 			<p class="head">Le site</p>
 			<a href="/a-propos/">À propos</a>

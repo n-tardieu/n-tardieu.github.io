@@ -7,13 +7,13 @@ import Site from '../layouts/Site.astro';
 import StoreButtons from '../components/StoreButtons.astro';
 import SupportPanel from '../components/SupportPanel.astro';
 import HelloLines from '../components/HelloLines.astro';
-import { APPS } from '../data/apps';
+import { VISIBLE_APPS } from '../data/apps';
 import GuideGrid from '../components/GuideGrid.astro';
-import { GUIDES } from '../data/guides';
+import { VISIBLE_GUIDES } from '../data/guides';
 import { JOURNAL as journal } from '../data/journal';
 
 
-const guides = GUIDES.filter((g) => g.kind === 'guide');
+const guides = VISIBLE_GUIDES.filter((g) => g.kind === 'guide');
 
 const jsonLd = {
 	'@context': 'https://schema.org',
@@ -29,7 +29,7 @@ const jsonLd = {
 		{
 			'@type': 'ItemList',
 			name: 'Applications de Nicolas Tardieu',
-			itemListElement: APPS.map((a, i) => ({
+			itemListElement: VISIBLE_APPS.map((a, i) => ({
 				'@type': 'ListItem',
 				position: i + 1,
 				url: `https://n-tardieu.github.io/${a.slug}`,
@@ -42,7 +42,7 @@ const jsonLd = {
 
 <Site
 	title="Nicolas Tardieu · Apps de bien-être pour iPhone et Android"
-	description="Coheria pour la cohérence cardiaque, Eau & Café pour l’eau et la caféine, Plouf pour boire avec une grenouille, Vicky pour aérer chez toi : des apps iPhone et Android sans pub, et des outils gratuits en ligne."
+	description="Coheria pour la cohérence cardiaque, Plouf pour boire avec une grenouille, Vicky pour aérer chez toi : des apps iPhone et Android sans pub."
 	image="/apps/coheria/01-home.webp"
 	jsonLd={jsonLd}
 >
@@ -50,7 +50,7 @@ const jsonLd = {
 		<section class="intro wrap">
 			<h1 class="display" data-reveal>Des apps qui prennent soin de tes journées.</h1>
 			<ul class="facts" data-reveal style="--d: 0.12s">
-				<li><strong>{APPS.length}</strong> apps</li>
+				<li><strong>{VISIBLE_APPS.length}</strong> apps</li>
 				<li>iPhone &amp; Android</li>
 				<li><strong>0</strong> pub</li>
 				<li>Tes données restent chez toi</li>
@@ -59,7 +59,7 @@ const jsonLd = {
 
 		<div id="apps" class="apps wrap">
 			{
-				APPS.map((app, i) => (
+				VISIBLE_APPS.map((app, i) => (
 					<article class:list={['app', `is-${app.slug}`]} data-reveal style={`--d: ${0.2 + i * 0.12}s`}>
 						<a href={`/${app.slug}`} class="app-link" aria-label={`Découvrir ${app.name}`} />
 						<header class="app-head">
@@ -90,7 +90,7 @@ const jsonLd = {
 				<h2 id="guides" class="display">Guides</h2>
 				<p>
 					Des réponses claires et sourcées.
-					{APPS.filter((a) => GUIDES.some((g) => g.app === a.slug)).map((a, i) => (
+					{VISIBLE_APPS.filter((a) => VISIBLE_GUIDES.some((g) => g.app === a.slug)).map((a, i) => (
 						<>
 							{i > 0 && ' · '}
 							<a href={`/${a.slug}/guides/`}>{a.name} →</a>
@@ -143,7 +143,7 @@ const jsonLd = {
 			<h2 id="auteur" class="display">Nicolas Tardieu, développeur indépendant.</h2>
 			<p>
 				Je conçois, développe et publie seul mes applications pour iPhone et Android, depuis la France. Chaque fonction
-				part d’un besoin simple : respirer un moment, penser à boire, aérer chez soi, mieux placer son dernier café.
+				part d’un besoin simple : respirer un moment, penser à boire, aérer chez soi.
 			</p>
 			<a href="/a-propos/" class="more">En savoir plus sur moi <span aria-hidden="true">→</span></a>
 		</section>
