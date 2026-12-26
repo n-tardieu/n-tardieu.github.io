@@ -1,0 +1,116 @@
+---
+// Politique de confidentialité de Vicky, demandée par l'App Store et Google Play.
+// L'adresse ne contient pas le nom de l'app, qui peut encore changer. Textes : src/data/vickyPrivacy.ts.
+import AppShell from '../../layouts/AppShell.astro';
+import { getApp } from '../../data/apps';
+import { VICKY_PRIVACY } from '../../data/vickyPrivacy';
+
+const { contact } = getApp('openwindowcat');
+const links: Record<string, string> = {
+	mail: `<a href="mailto:${contact}?subject=Vicky">${contact}</a>`,
+	rc: '<a href="https://www.revenuecat.com/privacy/">revenuecat.com/privacy</a>',
+	cnil: '<a href="https://www.cnil.fr/">CNIL</a>',
+};
+const fill = (s: string) => s.replace(/\{(\w+)\}/g, (_, k) => links[k]);
+const id = (lang: string) => lang.slice(0, 2);
+---
+
+<AppShell
+	app="openwindowcat"
+	title="Confidentialité · Vicky"
+	description="Ce que Vicky enregistre, où ça va, et comment tout effacer. Pas de compte, pas de publicité, pas de mesure d’audience."
+	image="/apps/openwindowcat/banniere.jpg"
+>
+	<main class="doc">
+		<nav aria-label="Langue">
+			{VICKY_PRIVACY.map((t) => <a href={`#${id(t.lang)}`} lang={t.lang}>{t.label}</a>)}
+		</nav>
+		{
+			VICKY_PRIVACY.map((t, i) => (
+				<section id={id(t.lang)} lang={t.lang}>
+					<Fragment set:html={i ? `<h2 class="title">${t.title}</h2>` : `<h1 class="title">${t.title}</h1>`} />
+					<p class="updated">{t.updated}</p>
+					<p class="short">{t.short}</p>
+					{t.parts.map(([title, ...body]) => (
+						<>
+							<h3>{title}</h3>
+							{body.map((b) => (Array.isArray(b) ? <ul>{b.map((l) => <li>{l}</li>)}</ul> : <p set:html={fill(b)} />))}
+						</>
+					))}
+				</section>
+			))
+		}
+	</main>
+</AppShell>
+
+<style>
+	.doc {
+		width: min(700px, calc(100% - 32px));
+		margin: 0 auto;
+		padding: 36px 0 72px;
+		font-size: 18px;
+		line-height: 1.6;
+	}
+
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 20px;
+		margin-bottom: 28px;
+	}
+
+	nav a {
+		padding: 8px 0;
+		font-size: 16px;
+		font-weight: 600;
+	}
+
+	section {
+		scroll-margin-top: 90px;
+	}
+
+	section + section {
+		margin-top: 72px;
+		padding-top: 48px;
+		border-top: 2px solid var(--line);
+	}
+
+	.doc :global(.title) {
+		margin: 0;
+		font-size: clamp(36px, 5.6vw, 52px);
+		font-weight: 700;
+		line-height: 1.08;
+	}
+
+	h3 {
+		margin: 36px 0 6px;
+		font-size: 23px;
+		font-weight: 700;
+		line-height: 1.25;
+	}
+
+	p,
+	ul {
+		margin: 0 0 14px;
+	}
+
+	li {
+		margin-bottom: 4px;
+	}
+
+	.updated {
+		margin: 10px 0 22px;
+		color: var(--ink-2);
+		font-size: 16px;
+	}
+
+	.short {
+		padding: 18px 22px;
+		border-radius: 18px;
+		background: var(--paper-2);
+	}
+
+	.doc :global(a) {
+		overflow-wrap: anywhere;
+	}
+</style>

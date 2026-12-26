@@ -30,8 +30,9 @@ const fonts = {
 	coheria: undefined,
 	'eau-et-cafe': 'family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@500;600;700',
 	plouf: 'family=Fredoka:wght@400;500;600;700',
+	openwindowcat: 'family=Barlow:wght@500;600;700',
 }[slug];
-const themeColor = { coheria: '#FCE3CE', 'eau-et-cafe': '#F5F4EF', plouf: '#5BBEF5' }[slug];
+const themeColor = { coheria: '#FCE3CE', 'eau-et-cafe': '#F5F4EF', plouf: '#5BBEF5', openwindowcat: '#F0ECE5' }[slug];
 ---
 
 <Base
@@ -108,7 +109,7 @@ const themeColor = { coheria: '#FCE3CE', 'eau-et-cafe': '#F5F4EF', plouf: '#5BBE
 				<SharePage />
 			</div>
 			<p class="legal">
-				{app.name} est une application de bien-être, pas un dispositif médical. © {new Date().getFullYear()} Nicolas
+				{slug !== 'openwindowcat' && `${app.name} est une application de bien-être, pas un dispositif médical. `}© {new Date().getFullYear()} Nicolas
 				Tardieu.
 			</p>
 		</footer>
@@ -265,6 +266,10 @@ const themeColor = { coheria: '#FCE3CE', 'eau-et-cafe': '#F5F4EF', plouf: '#5BBE
 
 	.theme-plouf nav a {
 		color: var(--ink);
+	}
+
+	.theme-openwindowcat .download {
+		border-radius: 999px;
 	}
 
 	.theme-plouf .download {

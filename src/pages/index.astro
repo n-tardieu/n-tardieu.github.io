@@ -42,7 +42,7 @@ const jsonLd = {
 
 <Site
 	title="Nicolas Tardieu · Apps de bien-être pour iPhone et Android"
-	description="Coheria pour la cohérence cardiaque, Eau & Café pour l’eau et la caféine, Plouf pour boire avec une grenouille : des apps iPhone et Android sans pub, et des outils gratuits en ligne."
+	description="Coheria pour la cohérence cardiaque, Eau & Café pour l’eau et la caféine, Plouf pour boire avec une grenouille, Vicky pour aérer chez toi : des apps iPhone et Android sans pub, et des outils gratuits en ligne."
 	image="/apps/coheria/01-home.webp"
 	jsonLd={jsonLd}
 >
@@ -143,7 +143,7 @@ const jsonLd = {
 			<h2 id="auteur" class="display">Nicolas Tardieu, développeur indépendant.</h2>
 			<p>
 				Je conçois, développe et publie seul mes applications pour iPhone et Android, depuis la France. Chaque fonction
-				part d’un besoin simple : respirer un moment, penser à boire, mieux placer son dernier café.
+				part d’un besoin simple : respirer un moment, penser à boire, aérer chez soi, mieux placer son dernier café.
 			</p>
 			<a href="/a-propos/" class="more">En savoir plus sur moi <span aria-hidden="true">→</span></a>
 		</section>
@@ -342,9 +342,7 @@ const jsonLd = {
 		color: #fff;
 	}
 
-	/* Plouf : troisième carte, sur toute la largeur */
 	.is-plouf {
-		grid-column: 1 / -1;
 		border: 3px solid #1e1e1c;
 		border-radius: 26px;
 		background: #5bbef5;
@@ -364,6 +362,42 @@ const jsonLd = {
 
 	.is-plouf .app-shots img {
 		width: min(44%, 280px);
+	}
+
+	.is-openwindowcat {
+		border-radius: 24px;
+		background: #dfe7dd;
+		color: #2d2b35;
+		font-family: 'Barlow', system-ui, sans-serif;
+	}
+
+	.is-openwindowcat h2 {
+		font-weight: 700;
+	}
+
+	.is-openwindowcat .num {
+		color: #a63d25;
+	}
+
+	/* Des dessins entiers, pas des captures : ni fondu, ni décalage. */
+	.is-openwindowcat .app-shots {
+		align-items: flex-end;
+		height: auto;
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+
+	.is-openwindowcat .app-shots img {
+		align-self: auto;
+		width: min(48%, 230px);
+		margin-top: 0;
+		border-radius: 0;
+	}
+
+	.is-openwindowcat .app-arrow {
+		border-radius: 50%;
+		background: #2d2b35;
+		color: #f4eee2;
 	}
 
 	/* Sections (journal) */
@@ -403,6 +437,11 @@ const jsonLd = {
 		border-radius: 999px;
 		background: #ebe9ff;
 		color: #5b4bf5;
+	}
+
+	.is-openwindowcat .price {
+		border-radius: 999px;
+		background: #faf7f1;
 	}
 
 	.is-plouf .price {

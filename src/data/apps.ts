@@ -39,7 +39,7 @@ export interface AppEntry {
 	pages?: { href: string; label: string }[];
 }
 
-export type AppSlug = 'coheria' | 'eau-et-cafe' | 'plouf';
+export type AppSlug = 'coheria' | 'eau-et-cafe' | 'plouf' | 'openwindowcat';
 
 export const APPS: AppEntry[] = [
 	{
@@ -105,6 +105,30 @@ export const APPS: AppEntry[] = [
 			{ href: '/plouf/#mare', label: 'La mare' },
 			{ href: '/plouf/#questions', label: 'Questions' },
 			{ href: '/plouf/blog/', label: 'Blog' },
+		],
+	},
+	{
+		// L'adresse reprend l'identifiant de l'app (com.nicolastardieu.openwindowcat) : le nom Vicky peut encore changer.
+		slug: 'openwindowcat',
+		name: 'Vicky',
+		tagline: 'Une chatte te réclame dix minutes de fenêtre ouverte par jour. Tu aères, elle sort, elle boude.',
+		category: 'Aération',
+		price: 'Bientôt disponible',
+		icon: '/apps/openwindowcat/icon.png',
+		preview: ['/apps/openwindowcat/apercu-1.webp', '/apps/openwindowcat/apercu-2.webp'],
+		accent: '#A63D25',
+		surface: '#F0ECE5',
+		ink: '#2D2B35',
+		// À la sortie : ios 'https://apps.apple.com/app/id…', iosId '…',
+		// android 'https://play.google.com/store/apps/details?id=com.nicolastardieu.openwindowcat'.
+		stores: { ios: null, iosId: null, android: null },
+		privacy: '/openwindowcat/confidentialite/',
+		support: '/openwindowcat/#questions',
+		contact: 'ntardieu.contact@gmail.com',
+		pages: [
+			{ href: '/openwindowcat/#minuteur', label: 'Le minuteur' },
+			{ href: '/openwindowcat/#decoration', label: 'Sa pièce' },
+			{ href: '/openwindowcat/#questions', label: 'Questions' },
 		],
 	},
 ];
