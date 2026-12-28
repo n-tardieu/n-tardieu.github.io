@@ -1,14 +1,16 @@
 ---
 // L'accueil : une page de présentation en quelques phrases, sur fond blanc, avec les
 // icônes des apps dans le texte (inspirée de chrisraroque.com). Le détail de chaque app
-// est sur son mini-site ; #apps et #guides sont visés par le menu de SiteHeader.
+// est sur son mini-site, et la liste complète sur /apps/. #guides est visé par le menu de SiteHeader.
 import Base from '../layouts/Base.astro';
 import HelloLines from '../components/HelloLines.astro';
 import { VISIBLE_APPS, waitlistHref } from '../data/apps';
 import { JOURNAL } from '../data/journal';
 
+// L'accueil n'en montre que quelques-unes, dans l'ordre de src/data/apps.ts.
+const shown = VISIBLE_APPS.slice(0, 4);
 // Les apps qui ne sont encore sur aucun store : la carte disparaît quand il n'y en a plus.
-const soon = VISIBLE_APPS.filter((a) => !a.stores.ios && !a.stores.android);
+const soon = VISIBLE_APPS.filter((a) => !a.stores.ios && !a.stores.android).slice(0, 3);
 const soonNames = new Intl.ListFormat('fr').format(soon.map((a) => a.name));
 const latest = JOURNAL[0];
 
@@ -41,7 +43,7 @@ const jsonLd = {
 	title="Nicolas Tardieu · Apps pour iPhone et Android"
 	description="Coheria pour la cohérence cardiaque, Plouf pour boire avec une grenouille, Vicky pour aérer chez toi, Tablée pour recevoir : des apps iPhone et Android sans pub."
 	image="/apps/coheria/01-home.webp"
-	favicon="/nicolas-onglet.png"
+	favicon="/nicolas-icone.png"
 	fonts="family=Inter:wght@300;400;600"
 	jsonLd={jsonLd}
 >
@@ -57,7 +59,7 @@ const jsonLd = {
 					Je crée des petites apps pour le quotidien
 					<span class="icons">
 						{
-							VISIBLE_APPS.map((a) => (
+							shown.map((a) => (
 								<a href={`/${a.slug}/`}>
 									<img src={a.icon} alt="" width="48" height="48" />
 									<span class="tip">
@@ -71,11 +73,18 @@ const jsonLd = {
 				<p>sur iPhone et Android, sans pub.</p>
 			</div>
 
-			{/* Les Argonautes est un site, pas une app de téléphone : hors de APPS. Mettre un lien quand son adresse sera publique. */}
+			<p class="bio">
+				Une vague pour respirer, une grenouille qui boit avec toi, une chatte qui boude quand tu refermes la fenêtre, un carnet
+				qui sait qui ne mange pas quoi. Je fais tout en solo, de la première idée à la réponse à tes e-mails.
+				<a href="/apps/">Voir toutes mes apps.</a>
+			</p>
+
 			<div class="group" id="sport">
 				<p>
-					Passionné par le sport, j’ai créé Les&nbsp;Argonautes
-					<span class="icons"><img src="/apps/argonautes/icon.svg" alt="" width="48" height="48" /></span>
+					Passionné par le sport, j’ai créé <a href="/argonautes/" class="name">Les&nbsp;Argonautes</a>
+					<span class="icons">
+						<a href="/argonautes/" aria-hidden="true" tabindex="-1"><img src="/apps/argonautes/icon.svg" alt="" width="48" height="48" /></a>
+					</span>
 				</p>
 				<p>pour les entraîneurs d’athlétisme.</p>
 			</div>
@@ -169,6 +178,32 @@ const jsonLd = {
 		vertical-align: middle;
 	}
 
+	.home .bio {
+		margin-top: -30px;
+		color: #5b6070;
+		font-size: 19px;
+		line-height: 1.55;
+		letter-spacing: -0.01em;
+	}
+
+	.home p > a.name {
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1.5px;
+		text-underline-offset: 6px;
+	}
+
+	.home p > a.name:hover {
+		color: var(--link);
+		text-underline-offset: 6px;
+	}
+
+	.home .bio a {
+		display: block;
+		width: fit-content;
+		margin-top: 8px;
+	}
+
 	/* Icônes dans la phrase : un peu penchées, elles se chevauchent. */
 	.icons {
 		display: inline-flex;
@@ -192,10 +227,6 @@ const jsonLd = {
 
 	.icons a:nth-child(even) {
 		transform: rotate(4deg);
-	}
-
-	.icons > img {
-		transform: rotate(-5deg);
 	}
 
 	.icons a:hover,
@@ -342,6 +373,11 @@ const jsonLd = {
 	@media (max-width: 560px) {
 		.group .icons {
 			margin: 4px 0 4px 2px;
+		}
+
+		.home .bio {
+			margin-top: -20px;
+			font-size: 18px;
 		}
 
 		.home {

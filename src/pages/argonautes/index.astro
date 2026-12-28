@@ -1,0 +1,50 @@
+---
+// Les Argonautes : présentation courte. Le site des clubs n'a pas d'adresse publique ; quand il en aura une, ajouter ici le lien pour y entrer.
+// Pas de capture : l'app contient les noms et les performances d'enfants.
+import Simple from '../../layouts/Simple.astro';
+import { SITES } from '../../data/apps';
+
+const site = SITES.find((s) => s.slug === 'argonautes')!;
+const mail = `mailto:nicolas.tardieu.pro@gmail.com?subject=${encodeURIComponent('Les Argonautes')}`;
+---
+
+<Simple title="Les Argonautes · Les équipes d’athlétisme" description={site.tagline} back={{ href: '/apps/', label: 'Toutes mes apps' }} favicon={site.icon}>
+	<img class="icon" src={site.icon} alt="" width="88" height="88" />
+	<h1>Les Argonautes</h1>
+	<p>
+		Dans la légende, Jason choisit les meilleurs héros de Grèce pour partir chercher la Toison d’or. En athlétisme,
+		l’entraîneur a le même problème : qui met-on dans l’équipe, et sur quelle épreuve ?
+	</p>
+	<p>Les Argonautes fait le calcul à sa place.</p>
+
+	<h2>Comment ça marche</h2>
+	<ol>
+		<li>Tu notes tes athlètes et leurs performances, épreuve par épreuve.</li>
+		<li>Le site applique le barème et le règlement des équipes.</li>
+		<li>Il te propose les équipes qui marquent le plus de points, avec le détail de qui fait quoi.</li>
+	</ol>
+
+	<h2>Tu entraînes un club ?</h2>
+	<p>L’accès se fait club par club. <a href={mail}>Écris-moi</a> et on en parle.</p>
+</Simple>
+
+<style>
+	.icon {
+		margin-top: 40px;
+		border-radius: 22px;
+	}
+
+	.icon + h1 {
+		margin-top: 20px;
+	}
+
+	ol {
+		margin: 0;
+		padding-left: 1.3em;
+	}
+
+	li {
+		margin-bottom: 10px;
+		padding-left: 4px;
+	}
+</style>

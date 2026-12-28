@@ -4,7 +4,7 @@ import { JOURNAL } from '../data/journal';
 
 const path = Astro.url.pathname;
 const links = [
-	{ href: '/#apps', label: 'Apps' },
+	{ href: '/apps/', label: 'Apps' },
 	{ href: '/#guides', label: 'Guides' },
 	...(JOURNAL.length ? [{ href: '/#journal', label: 'Journal' }] : []),
 	{ href: '/a-propos/', label: 'À propos' },

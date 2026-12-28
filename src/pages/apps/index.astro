@@ -1,0 +1,110 @@
+---
+// Toutes mes apps : la liste complète, quand l'accueil n'en montre que quelques-unes.
+// Une app ajoutée dans src/data/apps.ts arrive ici toute seule.
+import Simple from '../../layouts/Simple.astro';
+import { VISIBLE_APPS, SITES } from '../../data/apps';
+
+const groups = [
+	{ title: 'Sur ton téléphone', items: VISIBLE_APPS.map((a) => ({ ...a, note: a.price })) },
+	{ title: 'Pour le sport', items: SITES },
+];
+---
+
+<Simple
+	title="Toutes mes apps · Nicolas Tardieu"
+	description="Respirer, boire, aérer, recevoir, entraîner : toutes les apps et tous les sites de Nicolas Tardieu."
+>
+	<h1>Toutes mes apps</h1>
+	<p>Chacune s’occupe d’une seule chose, et essaie de bien la faire.</p>
+
+	{
+		groups.map((g) => (
+			<section>
+				<h2>{g.title}</h2>
+				<ul>
+					{g.items.map((a) => (
+						<li>
+							<a href={`/${a.slug}/`}>
+								<img src={a.icon} alt="" width="64" height="64" />
+								<span>
+									<strong>{a.name}</strong>
+									<span class="what">{a.tagline}</span>
+									<span class="note">
+										{a.category} · {a.note}
+									</span>
+								</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+
+	<p class="idea">
+		Il te manque une app ? <a href={`mailto:nicolas.tardieu.pro@gmail.com?subject=${encodeURIComponent('Une idée d’app')}`}>Raconte-moi ton idée.</a>
+	</p>
+</Simple>
+
+<style>
+	ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	li + li {
+		border-top: 1px solid var(--line);
+	}
+
+	li a {
+		display: flex;
+		gap: 20px;
+		align-items: center;
+		padding: 20px 0;
+		color: inherit !important;
+		text-decoration: none !important;
+	}
+
+	li img {
+		flex: none;
+		border-radius: 16px;
+		box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+		transition: transform 0.35s ease;
+	}
+
+	li a:hover img {
+		transform: rotate(-4deg);
+	}
+
+	strong,
+	.what,
+	.note {
+		display: block;
+	}
+
+	strong {
+		font-size: 22px;
+		font-weight: 600;
+	}
+
+	li a:hover strong {
+		color: var(--link);
+	}
+
+	.what {
+		font-size: 18px;
+		line-height: 1.4;
+	}
+
+	.note {
+		margin-top: 6px;
+		color: var(--soft);
+		font-size: 15px;
+		font-weight: 400;
+	}
+
+	.idea {
+		margin-top: 56px;
+	}
+</style>

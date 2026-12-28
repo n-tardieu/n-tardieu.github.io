@@ -1,0 +1,84 @@
+---
+// Pages blanches et courtes dans le style de l'accueil (toutes mes apps, Les Argonautes).
+import Base from './Base.astro';
+
+interface Props {
+	title: string;
+	description: string;
+	/** Lien de retour, en haut de page. */
+	back?: { href: string; label: string };
+	favicon?: string;
+}
+
+const { title, description, back = { href: '/', label: 'Accueil' }, favicon = '/nicolas-icone.png' } = Astro.props;
+---
+
+<Base title={title} description={description} favicon={favicon} fonts="family=Inter:wght@300;400;600">
+	<div class="simple">
+		<a class="back" href={back.href}>← {back.label}</a>
+		<main><slot /></main>
+		<footer>© {new Date().getFullYear()} Nicolas Tardieu · <a href="/a-propos/">À propos</a></footer>
+	</div>
+</Base>
+
+<style is:global>
+	.simple {
+		--line: #e4e4e7;
+		--link: #2f5bd7;
+		--soft: #5b6070;
+		width: min(680px, calc(100% - 48px));
+		margin: 0 auto;
+		padding: 56px 0 48px;
+		color: #1c2333;
+		font-family: 'Inter', system-ui, sans-serif;
+		font-size: 20px;
+		font-weight: 300;
+		line-height: 1.55;
+		letter-spacing: -0.01em;
+	}
+
+	.simple a {
+		color: var(--link);
+		text-decoration: none;
+	}
+
+	.simple a:hover {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+
+	.simple a:focus-visible {
+		outline: 3px solid var(--link);
+		outline-offset: 3px;
+	}
+
+	.simple .back {
+		font-size: 17px;
+	}
+
+	.simple h1 {
+		margin: 40px 0 12px;
+		font-size: clamp(32px, 5vw, 44px);
+		font-weight: 600;
+		line-height: 1.15;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+
+	.simple h2 {
+		margin: 56px 0 8px;
+		font-size: 22px;
+		font-weight: 600;
+	}
+
+	.simple p {
+		margin: 0 0 18px;
+	}
+
+	.simple footer {
+		margin-top: 80px;
+		color: var(--soft);
+		font-size: 14px;
+		font-weight: 400;
+	}
+</style>

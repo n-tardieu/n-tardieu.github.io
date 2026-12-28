@@ -161,6 +161,18 @@ export const APPS: AppEntry[] = [
 /** Les apps montrées dans le portfolio. */
 export const VISIBLE_APPS = APPS.filter((a) => !a.hidden);
 
+/** Les projets qui ne sont pas des apps de téléphone : listés sur /apps/, avec leur page à /<slug>/. */
+export const SITES = [
+	{
+		slug: 'argonautes',
+		name: 'Les Argonautes',
+		tagline: 'Les meilleures équipes d’athlétisme, calculées à partir des performances de chacun.',
+		category: 'Athlétisme',
+		note: 'Site pour les clubs',
+		icon: '/apps/argonautes/icon.svg',
+	},
+];
+
 export function getApp(slug: string): AppEntry {
 	const app = APPS.find((a) => a.slug === slug);
 	if (!app) throw new Error(`App inconnue : ${slug}`);
