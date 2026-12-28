@@ -46,7 +46,10 @@ const jsonLd = {
 >
 	<div class="home">
 		<main>
-			<h1>Bonjour, je m’appelle Nicolas Tardieu</h1>
+			<h1>
+				Bonjour, je m’appelle Nicolas&nbsp;Tardieu
+				<img src="/nicolas.webp" alt="" width="52" height="52" class="me" />
+			</h1>
 
 			<div class="group" id="apps">
 				<p>
@@ -145,6 +148,15 @@ const jsonLd = {
 	.home p > a:hover {
 		text-decoration: underline;
 		text-underline-offset: 4px;
+	}
+
+	.me {
+		display: inline-block;
+		width: 52px;
+		height: 52px;
+		margin-left: 6px;
+		border-radius: 50%;
+		vertical-align: middle;
 	}
 
 	/* Icônes dans la phrase : un peu penchées, elles se chevauchent. */
