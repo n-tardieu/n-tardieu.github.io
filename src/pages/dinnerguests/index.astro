@@ -1,0 +1,208 @@
+---
+// Vitrine de Tablée. Textes tirés de sa fiche store (tablee/docs/aso/sortie-1-fr-en.md), captures aux invités fictifs.
+// Ne jamais promettre la sécurité d'un plat : l'app aide à se souvenir, elle ne vérifie pas les étiquettes.
+import AppShell from '../../layouts/AppShell.astro';
+import StoreButtons from '../../components/StoreButtons.astro';
+import { getApp } from '../../data/apps';
+
+const app = getApp('dinnerguests');
+const img = (file: string) => `/apps/dinnerguests/${file}.webp`;
+
+const moments = [
+	{
+		file: '1-invites',
+		title: 'Coche qui vient.',
+		text: 'Au fil des noms, Tablée résume ce qu’il ne faut pas oublier : l’allergie de Julie, le régime de Sofia, les champignons que Marc déteste.',
+		alt: 'La liste des invités, avec l’allergie ou le régime de chacun et un récap pour le groupe',
+	},
+	{
+		file: '2-repas',
+		title: 'Le menu te prévient.',
+		text: 'Chaque plat dit s’il convient au groupe, et si tu l’as déjà servi. Ce n’est jamais bloquant, et toujours expliqué.',
+		alt: 'Un repas à venir, avec les allergies, les plats déjà servis et le menu',
+	},
+	{
+		file: '4-bilan',
+		title: 'Le lendemain, un petit bilan.',
+		text: 'Qui a adoré quoi ? Touche les visages, c’est noté. La prochaine fois, tu sauras quoi refaire.',
+		alt: 'Le bilan d’un repas, où l’on touche les invités qui ont adoré chaque plat',
+	},
+];
+
+const faq = [
+	{ q: 'Quand sort Tablée ?', a: 'Bientôt, sur iPhone et Android. Écris-moi avec le bouton « Préviens-moi » et je te fais signe le jour de la sortie.' },
+	{ q: 'Est-ce gratuit ?', a: 'Oui. Invités, repas et recettes sont illimités, sans publicité.' },
+	{ q: 'Où vont les infos sur mes invités ?', a: 'Nulle part : elles restent sur ton téléphone. Il n’y a ni compte, ni serveur, ni mesure d’audience. Tu peux faire une sauvegarde dans un fichier depuis les réglages.' },
+	{ q: 'Puis-je m’y fier pour une allergie ?', a: 'Tablée t’aide à te souvenir. Elle ne remplace ni la lecture des étiquettes, ni la question posée à tes invités.' },
+	{ q: 'Dans quelles langues ?', a: 'Français et anglais pour commencer.' },
+];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'MobileApplication',
+			name: app.name,
+			operatingSystem: 'iOS, Android',
+			applicationCategory: 'LifestyleApplication',
+			description: app.tagline,
+			author: { '@type': 'Person', name: 'Nicolas Tardieu' },
+			inLanguage: ['fr', 'en'],
+		},
+		{
+			'@type': 'FAQPage',
+			mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+		},
+	],
+};
+---
+
+<AppShell
+	app="dinnerguests"
+	title="Tablée : les goûts et allergies de tes invités"
+	description="Tablée retient les allergies, les régimes et les goûts de tes invités, et ce que tu leur as déjà servi. Bientôt sur iPhone et Android."
+	image={img('3-accueil')}
+	jsonLd={jsonLd}
+	overHero
+>
+	<main>
+		<section class="wrap hero">
+			<div>
+				<h1>Ne sers plus le mauvais plat à la mauvaise personne.</h1>
+				<p class="lede">
+					Tablée se souvient de tes invités à ta place : leurs allergies, leurs régimes, ce qu’ils adorent et tout ce que tu leur
+					as déjà servi.
+				</p>
+				<StoreButtons app={app} class="stores" />
+			</div>
+			<img class="shot" src={img('3-accueil')} alt="L’accueil de Tablée, avec le prochain repas et ses quatre invités" width="720" height="1564" />
+		</section>
+
+		<section class="moments" id="repas">
+			<ul class="wrap">
+				{moments.map((m) => (
+					<li>
+						<h2>{m.title}</h2>
+						<p>{m.text}</p>
+						<img class="shot" src={img(m.file)} alt={m.alt} width="720" height="1564" loading="lazy" />
+					</li>
+				))}
+			</ul>
+		</section>
+
+		<section class="wrap faq ap-faq" id="questions">
+			<h2>Questions fréquentes</h2>
+			{faq.map((f) => (
+				<details>
+					<summary>{f.q}</summary>
+					<p>{f.a}</p>
+				</details>
+			))}
+			<p>Une autre question ? Écris à <a href={`mailto:${app.contact}?subject=${encodeURIComponent('Tablée')}`}>{app.contact}</a>.</p>
+		</section>
+	</main>
+</AppShell>
+
+<style>
+	h1,
+	h2 {
+		margin: 0;
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+
+	h1 {
+		font-size: clamp(38px, 5vw, 62px);
+	}
+
+	.hero {
+		display: grid;
+		grid-template-columns: 1.3fr 1fr;
+		gap: 48px 72px;
+		align-items: center;
+		padding: 48px 0 88px;
+	}
+
+	.lede {
+		max-width: 27em;
+		margin: 22px 0 28px;
+		font-size: 20px;
+		line-height: 1.5;
+		color: var(--ink-2);
+	}
+
+	main :global(.soon) {
+		border-radius: 999px;
+	}
+
+	.shot {
+		width: min(300px, 100%);
+		height: auto;
+		margin: 0 auto;
+		border: 1px solid var(--line);
+		border-radius: 36px;
+	}
+
+	.moments {
+		padding: 80px 0;
+		background: #e2f0ea;
+	}
+
+	.moments ul {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 48px 40px;
+		padding: 0;
+		list-style: none;
+	}
+
+	.moments li {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.moments h2 {
+		font-size: 27px;
+	}
+
+	.moments p {
+		margin: 12px 0 28px;
+		font-size: 18px;
+		line-height: 1.5;
+	}
+
+	.moments .shot {
+		margin-top: auto;
+	}
+
+	.faq {
+		max-width: 780px;
+		padding-top: 88px;
+	}
+
+	.faq h2 {
+		margin-bottom: 20px;
+		font-size: clamp(30px, 4vw, 44px);
+	}
+
+	.faq > p {
+		margin-top: 24px;
+	}
+
+	section[id] {
+		scroll-margin-top: 64px;
+	}
+
+	@media (max-width: 820px) {
+		.hero,
+		.moments ul {
+			grid-template-columns: 1fr;
+		}
+
+		.hero {
+			padding: 32px 0 64px;
+		}
+	}
+</style>

@@ -31,8 +31,9 @@ const fonts = {
 	'eau-et-cafe': 'family=Archivo:wght@400;500;600;700;800&family=Archivo+Narrow:wght@500;600;700',
 	plouf: 'family=Fredoka:wght@400;500;600;700',
 	openwindowcat: 'family=Barlow:wght@500;600;700',
+	dinnerguests: undefined,
 }[slug];
-const themeColor = { coheria: '#FCE3CE', 'eau-et-cafe': '#F5F4EF', plouf: '#5BBEF5', openwindowcat: '#F0ECE5' }[slug];
+const themeColor = { coheria: '#FCE3CE', 'eau-et-cafe': '#F5F4EF', plouf: '#5BBEF5', openwindowcat: '#F0ECE5', dinnerguests: '#FFFFFF' }[slug];
 ---
 
 <Base
@@ -109,7 +110,7 @@ const themeColor = { coheria: '#FCE3CE', 'eau-et-cafe': '#F5F4EF', plouf: '#5BBE
 				<SharePage />
 			</div>
 			<p class="legal">
-				{slug !== 'openwindowcat' && `${app.name} est une application de bien-être, pas un dispositif médical. `}© {new Date().getFullYear()} Nicolas
+				{!['openwindowcat', 'dinnerguests'].includes(slug) && `${app.name} est une application de bien-être, pas un dispositif médical. `}© {new Date().getFullYear()} Nicolas
 				Tardieu.
 			</p>
 		</footer>
@@ -268,7 +269,8 @@ const themeColor = { coheria: '#FCE3CE', 'eau-et-cafe': '#F5F4EF', plouf: '#5BBE
 		color: var(--ink);
 	}
 
-	.theme-openwindowcat .download {
+	.theme-openwindowcat .download,
+	.theme-dinnerguests .download {
 		border-radius: 999px;
 	}
 

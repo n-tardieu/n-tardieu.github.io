@@ -38,8 +38,8 @@ const jsonLd = {
 ---
 
 <Base
-	title="Nicolas Tardieu · Apps de bien-être pour iPhone et Android"
-	description="Coheria pour la cohérence cardiaque, Plouf pour boire avec une grenouille, Vicky pour aérer chez toi : des apps iPhone et Android sans pub."
+	title="Nicolas Tardieu · Apps pour iPhone et Android"
+	description="Coheria pour la cohérence cardiaque, Plouf pour boire avec une grenouille, Vicky pour aérer chez toi, Tablée pour recevoir : des apps iPhone et Android sans pub."
 	image="/apps/coheria/01-home.webp"
 	favicon="/nicolas-onglet.png"
 	fonts="family=Inter:wght@300;400;600"
@@ -54,7 +54,7 @@ const jsonLd = {
 
 			<div class="group" id="apps">
 				<p>
-					Je crée des apps de bien-être
+					Je crée des petites apps pour le quotidien
 					<span class="icons">
 						{
 							VISIBLE_APPS.map((a) => (
@@ -68,10 +68,19 @@ const jsonLd = {
 						}
 					</span>
 				</p>
-				<p>pour iPhone et Android, sans pub.</p>
+				<p>sur iPhone et Android, sans pub.</p>
 			</div>
 
-			<p id="guides">J’écris aussi des guides sur la respiration. <a href="/coheria/guides/">Lis-les ici.</a></p>
+			{/* Les Argonautes est un site, pas une app de téléphone : hors de APPS. Mettre un lien quand son adresse sera publique. */}
+			<div class="group" id="sport">
+				<p>
+					Passionné par le sport, j’ai créé Les&nbsp;Argonautes
+					<span class="icons"><img src="/apps/argonautes/icon.svg" alt="" width="48" height="48" /></span>
+				</p>
+				<p>pour les entraîneurs d’athlétisme.</p>
+			</div>
+
+			<p id="guides">J’écris des guides sur la respiration. <a href="/coheria/guides/">Lis-les ici.</a></p>
 			{latest && <p id="journal">Mon dernier article : <a href={latest.href}>{latest.title}</a></p>}
 
 			<p>
@@ -110,7 +119,7 @@ const jsonLd = {
 			<HelloLines />
 		</main>
 
-		<footer>Mes apps et mes guides sont des repères de bien-être, pas des avis médicaux. © {new Date().getFullYear()} Nicolas Tardieu.</footer>
+		<footer>Mes apps et mes guides donnent des repères, pas des avis médicaux. © {new Date().getFullYear()} Nicolas Tardieu.</footer>
 	</div>
 </Base>
 
@@ -185,6 +194,10 @@ const jsonLd = {
 		transform: rotate(4deg);
 	}
 
+	.icons > img {
+		transform: rotate(-5deg);
+	}
+
 	.icons a:hover,
 	.icons a:focus-visible {
 		z-index: 1;
@@ -246,7 +259,11 @@ const jsonLd = {
 	}
 
 	.soon-icons img {
+		flex: 0 1 88px;
+		min-width: 0;
+		height: auto;
 		border-radius: 20px;
+		box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
 	}
 
 	.soon h2 {

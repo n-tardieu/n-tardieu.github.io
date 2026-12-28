@@ -41,7 +41,7 @@ export interface AppEntry {
 	hidden?: boolean;
 }
 
-export type AppSlug = 'coheria' | 'eau-et-cafe' | 'plouf' | 'openwindowcat';
+export type AppSlug = 'coheria' | 'eau-et-cafe' | 'plouf' | 'openwindowcat' | 'dinnerguests';
 
 export const APPS: AppEntry[] = [
 	{
@@ -132,6 +132,28 @@ export const APPS: AppEntry[] = [
 			{ href: '/openwindowcat/#minuteur', label: 'Le minuteur' },
 			{ href: '/openwindowcat/#decoration', label: 'Sa pièce' },
 			{ href: '/openwindowcat/#questions', label: 'Questions' },
+		],
+	},
+	{
+		// Comme Vicky, l'adresse reprend l'identifiant de l'app (com.nicolastardieu.dinnerguests) : le nom Tablée est provisoire.
+		slug: 'dinnerguests',
+		name: 'Tablée',
+		tagline: 'Les allergies, les régimes et les goûts de tes invités, et ce que tu leur as déjà servi.',
+		category: 'Repas entre amis',
+		price: 'Bientôt disponible',
+		icon: '/apps/dinnerguests/icon.png',
+		preview: ['/apps/dinnerguests/3-accueil.webp', '/apps/dinnerguests/2-repas.webp'],
+		accent: '#0E5A43',
+		surface: '#E2F0EA',
+		ink: '#0B0F14',
+		stores: { ios: null, iosId: null, android: null },
+		// Page à créer avant la sortie, à partir de tablee/docs/confidentialite.md.
+		privacy: null,
+		support: '/dinnerguests/#questions',
+		contact: 'ntardieu.contact@gmail.com',
+		pages: [
+			{ href: '/dinnerguests/#repas', label: 'Le repas' },
+			{ href: '/dinnerguests/#questions', label: 'Questions' },
 		],
 	},
 ];
