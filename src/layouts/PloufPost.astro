@@ -143,6 +143,36 @@ const jsonLd = {
 		filter: brightness(0);
 	}
 
+	.body :global(table) {
+		width: 100%;
+		margin: 22px 0;
+		border: 3px solid var(--ink);
+		border-radius: 22px;
+		border-spacing: 0;
+		overflow: hidden;
+		background: #fff;
+		font-size: clamp(15px, 4vw, 17px);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.body :global(th) {
+		background: #ffd54a;
+		font-weight: 600;
+		text-align: left;
+	}
+
+	.body :global(:is(th, td)) {
+		padding: 10px clamp(8px, 2.4vw, 18px);
+	}
+
+	.body :global(td) {
+		white-space: nowrap;
+	}
+
+	.body :global(tbody tr:nth-child(even)) {
+		background: #eef8fe;
+	}
+
 	.back {
 		margin-top: 56px;
 		text-align: center;
